@@ -1,0 +1,2 @@
+file,address,text,evidence
+GhostMaster/Shared/System/heap.cpp,0x00299310,***************************************,no code reads it. It stands between the texts of the lines 2343 and 2345 of send_to_debugger: what is left of a line of the report that was taken out

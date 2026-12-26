@@ -1,0 +1,342 @@
+file,spelled
+GhostMaster/Game/Actor.h,C:/work/GhostMaster/Game/Actor.h; C:/work/GhostMaster/Game/actor.h; c:/work/GhostMaster/Game/Actor.h
+GhostMaster/Game/CamdoFuncs.cpp,C:/work/GhostMaster/Game/CamdoFuncs.cpp
+GhostMaster/Game/Enemy.h,C:/work/GhostMaster/Game/Enemy.h
+GhostMaster/Game/Game.cpp,C:/work/GhostMaster/Game/Game.cpp
+GhostMaster/Game/Hero.h,C:/work/GhostMaster/Game/Hero.h
+GhostMaster/Game/LevelInit.cpp,C:/work/GhostMaster/Game/LevelInit.cpp
+GhostMaster/Game/LevelSelect.cpp,C:/work/GhostMaster/Game/LevelSelect.cpp
+GhostMaster/Game/LevelSelect.h,c:/work/GhostMaster/Game/LevelSelect.h
+GhostMaster/Game/Objective/ABarracksTooFar.cpp,C:/work/GhostMaster/Game/Objective/ABarracksTooFar.cpp
+GhostMaster/Game/Objective/Asylum.cpp,C:/work/GhostMaster/Game/Objective/Asylum.cpp
+GhostMaster/Game/Objective/CalamityvilleHorror.cpp,C:/work/GhostMaster/Game/Objective/CalamityvilleHorror.cpp
+GhostMaster/Game/Objective/FratHouse.cpp,C:/work/GhostMaster/Game/Objective/FratHouse.cpp
+GhostMaster/Game/Objective/FreeWillyAndBilly.cpp,C:/work/GhostMaster/Game/Objective/FreeWillyAndBilly.cpp
+GhostMaster/Game/Objective/GhostBreakers.cpp,C:/work/GhostMaster/Game/Objective/GhostBreakers.cpp
+GhostMaster/Game/Objective/Haunting101.cpp,C:/work/GhostMaster/Game/Objective/Haunting101.cpp
+GhostMaster/Game/Objective/MasterClass.cpp,C:/work/GhostMaster/Game/Objective/MasterClass.cpp
+GhostMaster/Game/Objective/NursesOnCall.cpp,C:/work/GhostMaster/Game/Objective/NursesOnCall.cpp
+GhostMaster/Game/Objective/Objective.cpp,C:/work/GhostMaster/Game/Objective/Objective.cpp
+GhostMaster/Game/Objective/Objective.h,C:/work/GhostMaster/Game/Objective/Objective.h; c:/work/GhostMaster/Game/Objective/Objective.h
+GhostMaster/Game/Objective/Summoners.cpp,C:/work/GhostMaster/Game/Objective/Summoners.cpp
+GhostMaster/Game/Objective/Tutorial.cpp,C:/work/GhostMaster/Game/Objective/Tutorial.cpp
+GhostMaster/Game/Objective/circumstantial_evidence.cpp,C:/work/GhostMaster/Game/Objective/circumstantial_evidence.cpp
+GhostMaster/Game/Panel.cpp,C:/work/GhostMaster/Game/Panel.cpp
+GhostMaster/Game/Panel.h,C:/work/GhostMaster/Game/Panel.h; C:/work/GhostMaster/Game/panel.h; c:/work/GhostMaster/Game/Panel.h
+GhostMaster/Game/Scenes.cpp,C:/work/GhostMaster/Game/Scenes.cpp
+GhostMaster/Game/Scenes.h,C:/work/GhostMaster/Game/Scenes.h
+GhostMaster/Game/actor.cpp,C:/work/GhostMaster/Game/actor.cpp
+GhostMaster/Game/enemy.cpp,C:/work/GhostMaster/Game/enemy.cpp
+GhostMaster/Game/game.h,C:/work/GhostMaster/Game/Game.h; C:/work/GhostMaster/Game/game.h; c:/work/GhostMaster/Game/Game.h; c:/work/GhostMaster/Game/game.h
+GhostMaster/Game/gen_anim.cpp,C:/work/GhostMaster/Game/gen_anim.cpp
+GhostMaster/Game/hero.cpp,C:/work/GhostMaster/Game/hero.cpp
+GhostMaster/Game/npc.cpp,C:/work/GhostMaster/Game/npc.cpp
+GhostMaster/Game/npc.h,C:/work/GhostMaster/Game/Npc.h; c:/work/GhostMaster/Game/npc.h
+GhostMaster/Game/prop.cpp,C:/work/GhostMaster/Game/prop.cpp
+GhostMaster/Game/prop.h,C:/work/GhostMaster/Game/prop.h
+GhostMaster/PS2/T_Debug/DebugDraw.cpp,C:/work/GhostMaster/PS2/T_Debug/DebugDraw.cpp
+GhostMaster/PS2/T_Debug/DebugInfo.cpp,C:/work/GhostMaster/PS2/T_Debug/DebugInfo.cpp
+GhostMaster/PS2/T_Debug/Logfile.cpp,C:/work/GhostMaster/PS2/T_Debug/Logfile.cpp
+GhostMaster/PS2/T_Debug/Profile.cpp,C:/work/GhostMaster/PS2/T_Debug/Profile.cpp
+GhostMaster/PS2/T_Debug/Profile.h,C:/work/GhostMaster/PS2/T_Debug/Profile.h; c:/work/GhostMaster/PS2/T_Debug/Profile.h
+GhostMaster/PS2/T_Engine/MeshDma.h,c:/work/GhostMaster/PS2/T_Engine/MeshDma.h
+GhostMaster/PS2/T_Engine/Texture.cpp,C:/work/GhostMaster/PS2/T_Engine/Texture.cpp
+GhostMaster/PS2/T_Engine/Texture.h,c:/work/GhostMaster/PS2/T_Engine/Texture.h
+GhostMaster/PS2/T_Engine/sh_malloc.cpp,C:/work/GhostMaster/PS2/T_Engine/sh_malloc.cpp
+GhostMaster/PS2/T_Managers/Controller/ps2controls.cpp,C:/work/GhostMaster/PS2/T_Managers/Controller/ps2controls.cpp
+GhostMaster/PS2/T_Managers/Controller/ps2pad.cpp,C:/work/GhostMaster/PS2/T_Managers/Controller/ps2pad.cpp
+GhostMaster/PS2/T_Managers/DisplayMgr.cpp,C:/work/GhostMaster/PS2/T_Managers/DisplayMgr.cpp
+GhostMaster/PS2/T_Managers/DisplayMgr.h,C:/work/GhostMaster/PS2/T_Managers/DisplayMgr.h; c:/work/GhostMaster/PS2/T_Managers/DisplayMgr.h
+GhostMaster/PS2/T_Managers/FileMgr.cpp,C:/work/GhostMaster/PS2/T_Managers/FileMgr.cpp
+GhostMaster/PS2/T_Managers/FileMgr.h,C:/work/GhostMaster/PS2/T_Managers/FileMgr.h; c:/work/GhostMaster/PS2/T_Managers/FileMgr.h
+GhostMaster/PS2/T_Managers/Fog.cpp,C:/work/GhostMaster/PS2/T_Managers/Fog.cpp
+GhostMaster/PS2/T_Managers/InputMgr.cpp,C:/work/GhostMaster/PS2/T_Managers/InputMgr.cpp
+GhostMaster/PS2/T_Managers/InputMgr.h,C:/work/GhostMaster/PS2/T_Managers/InputMgr.h
+GhostMaster/PS2/T_Managers/MemCard.cpp,C:/work/GhostMaster/PS2/T_Managers/MemCard.cpp
+GhostMaster/PS2/T_Managers/MemCard.h,c:/work/GhostMaster/PS2/T_Managers/MemCard.h
+GhostMaster/PS2/T_Managers/RenderMgr.cpp,C:/work/GhostMaster/PS2/T_Managers/RenderMgr.cpp
+GhostMaster/PS2/T_Managers/RenderMgr.h,C:/work/GhostMaster/PS2/T_Managers/RenderMgr.h; c:/work/GhostMaster/PS2/T_Managers/RenderMgr.h; c:/work/GhostMaster/PS2/T_Managers/rendermgr.h
+GhostMaster/PS2/T_Managers/SoundMgr.cpp,C:/work/GhostMaster/PS2/T_Managers/SoundMgr.cpp
+GhostMaster/PS2/T_Managers/SoundMgr.h,C:/work/GhostMaster/PS2/T_Managers/SoundMgr.h; c:/work/GhostMaster/PS2/T_Managers/soundmgr.h
+GhostMaster/PS2/T_Managers/TextureMgr.cpp,C:/work/GhostMaster/PS2/T_Managers/TextureMgr.cpp
+GhostMaster/PS2/T_Managers/TextureMgr.h,C:/work/GhostMaster/PS2/T_Managers/TextureMgr.h; c:/work/GhostMaster/PS2/T_Managers/TextureMgr.h
+GhostMaster/PS2/T_Managers/framebuf.cpp,C:/work/GhostMaster/PS2/T_Managers/framebuf.cpp
+GhostMaster/PS2/T_Managers/sound.cpp,C:/work/GhostMaster/PS2/T_Managers/sound.cpp
+GhostMaster/PS2/T_Managers/tim2.cpp,C:/work/GhostMaster/PS2/T_Managers/tim2.cpp
+GhostMaster/PS2/T_Managers/vif1.cpp,C:/work/GhostMaster/PS2/T_Managers/vif1.cpp
+GhostMaster/PS2/T_Managers/vif1.h,C:/work/GhostMaster/PS2/T_Managers/Vif1.h; C:/work/GhostMaster/PS2/T_Managers/vif1.h; c:/work/GhostMaster/PS2/T_Managers/Vif1.h; c:/work/GhostMaster/PS2/T_Managers/vif1.h
+GhostMaster/PS2/T_Misc/App.cpp,C:/work/GhostMaster/PS2/T_Misc/App.cpp
+GhostMaster/PS2/T_Misc/App.h,C:/work/GhostMaster/PS2/T_Misc/App.h
+GhostMaster/PS2/T_Misc/LoadIcon.cpp,C:/work/GhostMaster/PS2/T_Misc/LoadIcon.cpp
+GhostMaster/PS2/T_Misc/Replacement.cpp,C:/work/GhostMaster/PS2/T_Misc/Replacement.cpp
+GhostMaster/PS2/T_Misc/System.cpp,C:/work/GhostMaster/PS2/T_Misc/System.cpp
+GhostMaster/PS2/T_Movies/VideoPlayer.cpp,C:/work/GhostMaster/PS2/T_Movies/VideoPlayer.cpp
+GhostMaster/PS2/T_Movies/audiodec.cpp,C:/work/GhostMaster/PS2/T_Movies/audiodec.cpp
+GhostMaster/PS2/T_Movies/ldimage.cpp,C:/work/GhostMaster/PS2/T_Movies/ldimage.cpp
+GhostMaster/PS2/T_Movies/playpss.cpp,C:/work/GhostMaster/PS2/T_Movies/playpss.cpp
+GhostMaster/PS2/T_Movies/strfile.cpp,C:/work/GhostMaster/PS2/T_Movies/strfile.cpp
+GhostMaster/PS2/T_Objects/Body.cpp,C:/work/GhostMaster/PS2/T_Objects/Body.cpp
+GhostMaster/PS2/T_Objects/Body.h,C:/work/GhostMaster/PS2/T_Objects/Body.h
+GhostMaster/PS2/T_Objects/Shadow.cpp,C:/work/GhostMaster/PS2/T_Objects/Shadow.cpp
+GhostMaster/PS2/T_Objects/Shadow.h,C:/work/GhostMaster/PS2/T_Objects/Shadow.h
+GhostMaster/PS2/T_System/AppTimer.cpp,C:/work/GhostMaster/PS2/T_System/AppTimer.cpp
+GhostMaster/PS2/T_System/AppTimer.h,c:/work/GhostMaster/PS2/T_System/AppTimer.h; c:/work/GhostMaster/PS2/T_System/Apptimer.h; c:/work/GhostMaster/PS2/T_System/apptimer.h
+GhostMaster/Shared/AI/AIDarkling.cpp,C:/work/GhostMaster/Shared/AI/AIDarkling.cpp
+GhostMaster/Shared/AI/AIDarkling.h,C:/work/GhostMaster/Shared/AI/AIDarkling.h
+GhostMaster/Shared/AI/AIDefs.cpp,C:/work/GhostMaster/Shared/AI/AIDefs.cpp
+GhostMaster/Shared/AI/AIGeneralStates.cpp,C:/work/GhostMaster/Shared/AI/AIGeneralStates.cpp
+GhostMaster/Shared/AI/AIGeneralStates.h,C:/work/GhostMaster/Shared/AI/AIGeneralStates.h
+GhostMaster/Shared/AI/AIGhost.cpp,C:/work/GhostMaster/Shared/AI/AIGhost.cpp
+GhostMaster/Shared/AI/AIGhost.h,C:/work/GhostMaster/Shared/AI/AIGhost.h
+GhostMaster/Shared/AI/AIGroupObject.cpp,C:/work/GhostMaster/Shared/AI/AIGroupObject.cpp
+GhostMaster/Shared/AI/AIGroupObject.h,C:/work/GhostMaster/Shared/AI/AIGroupObject.h
+GhostMaster/Shared/AI/AIHuman.cpp,C:/work/GhostMaster/Shared/AI/AIHuman.cpp
+GhostMaster/Shared/AI/AIHuman.h,C:/work/GhostMaster/Shared/AI/AIHuman.h
+GhostMaster/Shared/AI/AIState.h,C:/work/GhostMaster/Shared/AI/AIState.h
+GhostMaster/Shared/AI/AIStayKold.cpp,C:/work/GhostMaster/Shared/AI/AIStayKold.cpp
+GhostMaster/Shared/AI/AIStayKold.h,C:/work/GhostMaster/Shared/AI/AIStayKold.h
+GhostMaster/Shared/AI/BaseAI.cpp,C:/work/GhostMaster/Shared/AI/BaseAI.cpp
+GhostMaster/Shared/AI/BaseAI.h,C:/work/GhostMaster/Shared/AI/BaseAI.h; c:/work/GhostMaster/shared/ai/BaseAI.h; c:/work/GhostMaster/shared/ai/baseai.h
+GhostMaster/Shared/Debug/tga.cpp,C:/work/GhostMaster/Shared/Debug/tga.cpp
+GhostMaster/Shared/Engine/BaseTexture.h,c:/work/GhostMaster/Shared/Engine/BaseTexture.h
+GhostMaster/Shared/Engine/BaseWorld.cpp,C:/work/GhostMaster/Shared/Engine/BaseWorld.cpp
+GhostMaster/Shared/Engine/BaseWorld.h,c:/work/GhostMaster/Shared/Engine/BaseWorld.h
+GhostMaster/Shared/Engine/CollisionMesh.h,C:/work/GhostMaster/Shared/Engine/CollisionMesh.h; c:/work/GhostMaster/Shared/Engine/CollisionMesh.h
+GhostMaster/Shared/Engine/Findpath.cpp,C:/work/GhostMaster/Shared/Engine/Findpath.cpp
+GhostMaster/Shared/Engine/Findpath.h,C:/work/GhostMaster/Shared/Engine/Findpath.h; c:/work/GhostMaster/Shared/Engine/Findpath.h
+GhostMaster/Shared/Engine/Font.cpp,C:/work/GhostMaster/Shared/Engine/Font.cpp
+GhostMaster/Shared/Engine/Font.h,C:/work/GhostMaster/Shared/Engine/Font.h; c:/work/GhostMaster/Shared/Engine/Font.h
+GhostMaster/Shared/Engine/FpGraph.h,C:/work/GhostMaster/Shared/Engine/FpGraph.h
+GhostMaster/Shared/Engine/Frustum.cpp,C:/work/GhostMaster/Shared/Engine/Frustum.cpp
+GhostMaster/Shared/Engine/Frustum.h,C:/work/GhostMaster/Shared/Engine/Frustum.h; c:/work/GhostMaster/Shared/Engine/Frustum.h
+GhostMaster/Shared/Engine/GameEntityData.cpp,C:/work/GhostMaster/Shared/Engine/GameEntityData.cpp
+GhostMaster/Shared/Engine/GameEntityData.h,C:/work/GhostMaster/Shared/Engine/GameEntityData.h; c:/work/GhostMaster/Shared/Engine/GameEntityData.h
+GhostMaster/Shared/Engine/LevelData.cpp,C:/work/GhostMaster/Shared/Engine/LevelData.cpp
+GhostMaster/Shared/Engine/LevelData.h,C:/work/GhostMaster/Shared/Engine/LevelData.h; c:/work/GhostMaster/Shared/Engine/LevelData.h
+GhostMaster/Shared/Engine/MgcMath.cpp,C:/work/GhostMaster/Shared/Engine/MgcMath.cpp
+GhostMaster/Shared/Engine/MgcVector3.cpp,C:/work/GhostMaster/Shared/Engine/MgcVector3.cpp
+GhostMaster/Shared/Engine/MiniFindpath.cpp,C:/work/GhostMaster/Shared/Engine/MiniFindpath.cpp
+GhostMaster/Shared/Engine/MiniFindpath.h,C:/work/GhostMaster/Shared/Engine/MiniFindpath.h; c:/work/GhostMaster/Shared/Engine/MiniFindpath.h
+GhostMaster/Shared/Engine/Parse.cpp,C:/work/GhostMaster/Shared/Engine/Parse.cpp
+GhostMaster/Shared/Engine/Parse.h,C:/work/GhostMaster/Shared/Engine/Parse.h; c:/work/GhostMaster/Shared/Engine/Parse.h
+GhostMaster/Shared/Engine/PreProc.cpp,C:/work/GhostMaster/Shared/Engine/PreProc.cpp
+GhostMaster/Shared/Engine/PreProc.h,C:/work/GhostMaster/Shared/Engine/PreProc.h; c:/work/GhostMaster/Shared/Engine/PreProc.h
+GhostMaster/Shared/Engine/SceneGraph.cpp,C:/work/GhostMaster/Shared/Engine/SceneGraph.cpp
+GhostMaster/Shared/Engine/SceneGraph.h,C:/work/GhostMaster/Shared/Engine/SceneGraph.h; C:/work/GhostMaster/Shared/Engine/Scenegraph.h; c:/work/GhostMaster/Shared/Engine/SceneGraph.h; c:/work/GhostMaster/Shared/Engine/scenegraph.h
+GhostMaster/Shared/Engine/SplineList.cpp,C:/work/GhostMaster/Shared/Engine/SplineList.cpp
+GhostMaster/Shared/Engine/SplineList.h,C:/work/GhostMaster/Shared/Engine/SplineList.h; c:/work/GhostMaster/Shared/Engine/SplineList.h
+GhostMaster/Shared/Engine/WorldPortal.cpp,C:/work/GhostMaster/Shared/Engine/WorldPortal.cpp
+GhostMaster/Shared/Engine/hash.cpp,C:/work/GhostMaster/Shared/Engine/hash.cpp
+GhostMaster/Shared/Engine/obbtri.cpp,C:/work/GhostMaster/Shared/Engine/obbtri.cpp
+GhostMaster/Shared/Engine/psys_load.cpp,C:/work/GhostMaster/Shared/Engine/psys_load.cpp
+GhostMaster/Shared/Engine/shader.cpp,C:/work/GhostMaster/Shared/Engine/shader.cpp
+GhostMaster/Shared/Engine/shader.h,C:/work/GhostMaster/Shared/Engine/shader.h
+GhostMaster/Shared/Engine/waveform.cpp,C:/work/GhostMaster/Shared/Engine/waveform.cpp
+GhostMaster/Shared/Managers/BaseDisplayMgr.cpp,C:/work/GhostMaster/Shared/Managers/BaseDisplayMgr.cpp
+GhostMaster/Shared/Managers/BaseDisplayMgr.h,C:/work/GhostMaster/Shared/Managers/BaseDisplayMgr.h; c:/work/GhostMaster/Shared/Managers/BaseDisplayMgr.h
+GhostMaster/Shared/Managers/BaseFileMgr.cpp,C:/work/GhostMaster/Shared/Managers/BaseFileMgr.cpp
+GhostMaster/Shared/Managers/BaseFileMgr.h,c:/work/GhostMaster/Shared/Managers/BaseFileMgr.h
+GhostMaster/Shared/Managers/BaseInputMgr.cpp,C:/work/GhostMaster/Shared/Managers/BaseInputMgr.cpp
+GhostMaster/Shared/Managers/BaseInputMgr.h,C:/work/GhostMaster/Shared/Managers/BaseInputMgr.h; c:/work/GhostMaster/Shared/Managers/BaseInputMgr.h
+GhostMaster/Shared/Managers/BaseRenderMgr.cpp,C:/work/GhostMaster/Shared/Managers/BaseRenderMgr.cpp
+GhostMaster/Shared/Managers/BaseRenderMgr.h,C:/work/GhostMaster/Shared/Managers/BaseRenderMgr.h
+GhostMaster/Shared/Managers/BaseSoundMgr.cpp,C:/work/GhostMaster/Shared/Managers/BaseSoundMgr.cpp
+GhostMaster/Shared/Managers/BaseSoundMgr.h,C:/work/GhostMaster/Shared/Managers/BaseSoundMgr.h
+GhostMaster/Shared/Managers/BaseTextureMgr.cpp,C:/work/GhostMaster/Shared/Managers/BaseTextureMgr.cpp
+GhostMaster/Shared/Managers/BaseTextureMgr.h,C:/work/GhostMaster/Shared/Managers/BaseTextureMgr.h; c:/work/GhostMaster/Shared/Managers/BaseTextureMgr.h
+GhostMaster/Shared/Managers/CameraMgr.cpp,C:/work/GhostMaster/Shared/Managers/CameraMgr.cpp
+GhostMaster/Shared/Managers/CameraMgr.h,C:/work/GhostMaster/Shared/Managers/CameraMgr.h; c:/work/GhostMaster/Shared/Managers/CameraMgr.h
+GhostMaster/Shared/Managers/CheatMgr.cpp,C:/work/GhostMaster/Shared/Managers/CheatMgr.cpp
+GhostMaster/Shared/Managers/CheatMgr.h,C:/work/GhostMaster/Shared/Managers/CheatMgr.h; c:/work/GhostMaster/Shared/Managers/CheatMgr.h
+GhostMaster/Shared/Managers/MemCardInterface.cpp,C:/work/GhostMaster/Shared/Managers/MemCardInterface.cpp
+GhostMaster/Shared/Managers/MemCardInterface.h,C:/work/GhostMaster/Shared/Managers/MemCardInterface.h
+GhostMaster/Shared/Managers/NobFile.cpp,C:/work/GhostMaster/Shared/Managers/NobFile.cpp
+GhostMaster/Shared/Managers/NoiseMgr.cpp,C:/work/GhostMaster/Shared/Managers/NoiseMgr.cpp
+GhostMaster/Shared/Managers/NoiseMgr.h,c:/work/GhostMaster/Shared/Managers/NoiseMgr.h
+GhostMaster/Shared/Managers/ObjectMgr.cpp,C:/work/GhostMaster/Shared/Managers/ObjectMgr.cpp
+GhostMaster/Shared/Managers/ResourceMgr.cpp,C:/work/GhostMaster/Shared/Managers/ResourceMgr.cpp
+GhostMaster/Shared/Managers/ResourceMgr.h,C:/work/GhostMaster/Shared/Managers/ResourceMgr.h; c:/work/GhostMaster/Shared/Managers/ResourceMgr.h
+GhostMaster/Shared/Managers/ScriptMgr.cpp,C:/work/GhostMaster/Shared/Managers/ScriptMgr.cpp
+GhostMaster/Shared/Managers/ScriptMgr.h,C:/work/GhostMaster/Shared/Managers/ScriptMgr.h
+GhostMaster/Shared/Managers/Sprite.h,c:/work/GhostMaster/Shared/Managers/Sprite.h
+GhostMaster/Shared/Managers/fncurve.cpp,C:/work/GhostMaster/Shared/Managers/fncurve.cpp
+GhostMaster/Shared/Managers/fncurve.h,c:/work/GhostMaster/Shared/Managers/fncurve.h
+GhostMaster/Shared/Managers/objectmgr.h,C:/work/GhostMaster/Shared/Managers/ObjectMgr.h; c:/work/GhostMaster/Shared/Managers/ObjectMgr.h; c:/work/GhostMaster/Shared/Managers/objectMgr.h; c:/work/GhostMaster/Shared/Managers/objectmgr.h
+GhostMaster/Shared/Managers/sprite.cpp,C:/work/GhostMaster/Shared/Managers/sprite.cpp
+GhostMaster/Shared/Managers/vrview.cpp,C:/work/GhostMaster/Shared/Managers/vrview.cpp
+GhostMaster/Shared/Misc/BaseApp.cpp,C:/work/GhostMaster/Shared/Misc/BaseApp.cpp
+GhostMaster/Shared/Misc/BaseApp.h,C:/work/GhostMaster/Shared/Misc/BaseApp.h; c:/work/GhostMaster/Shared/Misc/BaseApp.h
+GhostMaster/Shared/Misc/ParseDma.cpp,C:/work/GhostMaster/Shared/Misc/ParseDma.cpp
+GhostMaster/Shared/Misc/Text.cpp,C:/work/GhostMaster/Shared/Misc/Text.cpp
+GhostMaster/Shared/Objects/Axe.cpp,C:/work/GhostMaster/Shared/Objects/Axe.cpp
+GhostMaster/Shared/Objects/BaseBody.cpp,C:/work/GhostMaster/Shared/Objects/BaseBody.cpp
+GhostMaster/Shared/Objects/BaseBody.h,C:/work/GhostMaster/Shared/Objects/BaseBody.h; c:/work/GhostMaster/Shared/Objects/BaseBody.h
+GhostMaster/Shared/Objects/BaseCamera.cpp,C:/work/GhostMaster/Shared/Objects/BaseCamera.cpp
+GhostMaster/Shared/Objects/BaseCamera.h,C:/work/GhostMaster/Shared/Objects/BaseCamera.h; c:/work/GhostMaster/Shared/Objects/BaseCamera.h
+GhostMaster/Shared/Objects/BaseShadow.cpp,C:/work/GhostMaster/Shared/Objects/BaseShadow.cpp
+GhostMaster/Shared/Objects/BaseShadow.h,c:/work/GhostMaster/Shared/Objects/BaseShadow.h
+GhostMaster/Shared/Objects/BodyAnim.cpp,C:/work/GhostMaster/Shared/Objects/BodyAnim.cpp
+GhostMaster/Shared/Objects/Camera.h,C:/work/GhostMaster/Shared/Objects/Camera.h
+GhostMaster/Shared/Objects/CutSceneCamera.h,C:/work/GhostMaster/Shared/Objects/CutsceneCamera.h; c:/work/GhostMaster/Shared/Objects/CutSceneCamera.h
+GhostMaster/Shared/Objects/CutsceneCamera.cpp,C:/work/GhostMaster/Shared/Objects/CutsceneCamera.cpp
+GhostMaster/Shared/Objects/FlyByCamera.cpp,C:/work/GhostMaster/Shared/Objects/FlyByCamera.cpp
+GhostMaster/Shared/Objects/FlyByCamera.h,C:/work/GhostMaster/Shared/Objects/FlyByCamera.h; c:/work/GhostMaster/Shared/Objects/FlyByCamera.h
+GhostMaster/Shared/Objects/FlyCam.cpp,C:/work/GhostMaster/Shared/Objects/FlyCam.cpp
+GhostMaster/Shared/Objects/FlyCam.h,C:/work/GhostMaster/Shared/Objects/FlyCam.h
+GhostMaster/Shared/Objects/FollowCam.cpp,C:/work/GhostMaster/Shared/Objects/FollowCam.cpp
+GhostMaster/Shared/Objects/FollowCam.h,C:/work/GhostMaster/Shared/Objects/FollowCam.h
+GhostMaster/Shared/Objects/FrontEndObject.cpp,C:/work/GhostMaster/Shared/Objects/FrontEndObject.cpp
+GhostMaster/Shared/Objects/FrontEndObject.h,C:/work/GhostMaster/Shared/Objects/FrontEndObject.h; c:/work/GhostMaster/Shared/Objects/FrontEndObject.h
+GhostMaster/Shared/Objects/FxScript.h,C:/work/GhostMaster/Shared/Objects/FxScript.h; C:/work/GhostMaster/Shared/Objects/fxscript.h; c:/work/GhostMaster/Shared/Objects/fxscript.h
+GhostMaster/Shared/Objects/GFXSystem.cpp,C:/work/GhostMaster/Shared/Objects/GFXSystem.cpp
+GhostMaster/Shared/Objects/GFXSystem.h,C:/work/GhostMaster/Shared/Objects/GFXSystem.h; C:/work/GhostMaster/Shared/Objects/GfxSystem.h; c:/work/GhostMaster/Shared/Objects/GFXSystem.h
+GhostMaster/Shared/Objects/Generator.cpp,C:/work/GhostMaster/Shared/Objects/Generator.cpp
+GhostMaster/Shared/Objects/Generator.h,C:/work/GhostMaster/Shared/Objects/Generator.h
+GhostMaster/Shared/Objects/GeomObj.cpp,C:/work/GhostMaster/Shared/Objects/GeomObj.cpp
+GhostMaster/Shared/Objects/GhostCursor.cpp,C:/work/GhostMaster/Shared/Objects/GhostCursor.cpp
+GhostMaster/Shared/Objects/Hand.cpp,C:/work/GhostMaster/Shared/Objects/Hand.cpp
+GhostMaster/Shared/Objects/HandHeldCam.cpp,C:/work/GhostMaster/Shared/Objects/HandHeldCam.cpp
+GhostMaster/Shared/Objects/HandHeldCam.h,C:/work/GhostMaster/Shared/Objects/HandHeldCam.h
+GhostMaster/Shared/Objects/Light.cpp,C:/work/GhostMaster/Shared/Objects/Light.cpp
+GhostMaster/Shared/Objects/Light.h,C:/work/GhostMaster/Shared/Objects/Light.h; c:/work/GhostMaster/Shared/Objects/Light.h
+GhostMaster/Shared/Objects/LightRay.cpp,C:/work/GhostMaster/Shared/Objects/LightRay.cpp
+GhostMaster/Shared/Objects/LightRay.h,C:/work/GhostMaster/Shared/Objects/LightRay.h
+GhostMaster/Shared/Objects/LoadingScreenObject.cpp,C:/work/GhostMaster/Shared/Objects/LoadingScreenObject.cpp
+GhostMaster/Shared/Objects/LoadingScreenObject.h,C:/work/GhostMaster/Shared/Objects/LoadingScreenObject.h; c:/work/GhostMaster/Shared/Objects/LoadingScreenObject.h
+GhostMaster/Shared/Objects/Object.h,C:/work/GhostMaster/Shared/Objects/Object.h; C:/work/GhostMaster/Shared/Objects/object.h; c:/work/GhostMaster/Shared/Objects/Object.h
+GhostMaster/Shared/Objects/Object_Highlight.cpp,C:/work/GhostMaster/Shared/Objects/Object_Highlight.cpp
+GhostMaster/Shared/Objects/OrbitCam.cpp,C:/work/GhostMaster/Shared/Objects/OrbitCam.cpp
+GhostMaster/Shared/Objects/OrbitCam.h,C:/work/GhostMaster/Shared/Objects/OrbitCam.h
+GhostMaster/Shared/Objects/ParticleGenerate.cpp,C:/work/GhostMaster/Shared/Objects/ParticleGenerate.cpp
+GhostMaster/Shared/Objects/ParticleGenerate.h,C:/work/GhostMaster/Shared/Objects/ParticleGenerate.h
+GhostMaster/Shared/Objects/ParticleSystem.cpp,C:/work/GhostMaster/Shared/Objects/ParticleSystem.cpp
+GhostMaster/Shared/Objects/ParticleSystem.h,C:/work/GhostMaster/Shared/Objects/ParticleSystem.h
+GhostMaster/Shared/Objects/PauseMenuObject.cpp,C:/work/GhostMaster/Shared/Objects/PauseMenuObject.cpp
+GhostMaster/Shared/Objects/PauseMenuObject.h,C:/work/GhostMaster/Shared/Objects/PauseMenuObject.h; c:/work/GhostMaster/Shared/Objects/PauseMenuObject.h
+GhostMaster/Shared/Objects/Powers/ADoorAjar.cpp,C:/work/GhostMaster/Shared/Objects/Powers/ADoorAjar.cpp
+GhostMaster/Shared/Objects/Powers/Apparition.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Apparition.cpp
+GhostMaster/Shared/Objects/Powers/BanzaiStrange.cpp,C:/work/GhostMaster/Shared/Objects/Powers/BanzaiStrange.cpp
+GhostMaster/Shared/Objects/Powers/Blackout.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Blackout.cpp
+GhostMaster/Shared/Objects/Powers/BlowFuse.cpp,C:/work/GhostMaster/Shared/Objects/Powers/BlowFuse.cpp
+GhostMaster/Shared/Objects/Powers/Brainwave.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Brainwave.cpp
+GhostMaster/Shared/Objects/Powers/Charm.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Charm.cpp
+GhostMaster/Shared/Objects/Powers/Chillout.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Chillout.cpp
+GhostMaster/Shared/Objects/Powers/CutLights.cpp,C:/work/GhostMaster/Shared/Objects/Powers/CutLights.cpp
+GhostMaster/Shared/Objects/Powers/DanceMacabre.cpp,C:/work/GhostMaster/Shared/Objects/Powers/DanceMacabre.cpp
+GhostMaster/Shared/Objects/Powers/Faint.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Faint.cpp
+GhostMaster/Shared/Objects/Powers/Fireball.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Fireball.cpp
+GhostMaster/Shared/Objects/Powers/FlowerPower.cpp,C:/work/GhostMaster/Shared/Objects/Powers/FlowerPower.cpp
+GhostMaster/Shared/Objects/Powers/FootSteps.cpp,C:/work/GhostMaster/Shared/Objects/Powers/FootSteps.cpp
+GhostMaster/Shared/Objects/Powers/FrozenStiff.cpp,C:/work/GhostMaster/Shared/Objects/Powers/FrozenStiff.cpp
+GhostMaster/Shared/Objects/Powers/GhostPower.cpp,C:/work/GhostMaster/Shared/Objects/Powers/GhostPower.cpp
+GhostMaster/Shared/Objects/Powers/GhostPower.h,C:/work/GhostMaster/Shared/Objects/Powers/GhostPower.h
+GhostMaster/Shared/Objects/Powers/Howl.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Howl.cpp
+GhostMaster/Shared/Objects/Powers/Kinesis.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Kinesis.cpp
+GhostMaster/Shared/Objects/Powers/Laughter.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Laughter.cpp
+GhostMaster/Shared/Objects/Powers/Leak.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Leak.cpp
+GhostMaster/Shared/Objects/Powers/MagicAttract.cpp,C:/work/GhostMaster/Shared/Objects/Powers/MagicAttract.cpp
+GhostMaster/Shared/Objects/Powers/NorthWind.cpp,C:/work/GhostMaster/Shared/Objects/Powers/NorthWind.cpp
+GhostMaster/Shared/Objects/Powers/SecretDoor.cpp,C:/work/GhostMaster/Shared/Objects/Powers/SecretDoor.cpp
+GhostMaster/Shared/Objects/Powers/Sparks.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Sparks.cpp
+GhostMaster/Shared/Objects/Powers/StayKold_Power.cpp,C:/work/GhostMaster/Shared/Objects/Powers/StayKold_Power.cpp
+GhostMaster/Shared/Objects/Powers/Stench.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Stench.cpp
+GhostMaster/Shared/Objects/Powers/Strange.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Strange.cpp
+GhostMaster/Shared/Objects/Powers/SwallowedUp.cpp,C:/work/GhostMaster/Shared/Objects/Powers/SwallowedUp.cpp
+GhostMaster/Shared/Objects/Powers/SwapPlaces.cpp,C:/work/GhostMaster/Shared/Objects/Powers/SwapPlaces.cpp
+GhostMaster/Shared/Objects/Powers/Swarm.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Swarm.cpp
+GhostMaster/Shared/Objects/Powers/TheCalling.cpp,C:/work/GhostMaster/Shared/Objects/Powers/TheCalling.cpp
+GhostMaster/Shared/Objects/Powers/ThunderClap.cpp,C:/work/GhostMaster/Shared/Objects/Powers/ThunderClap.cpp
+GhostMaster/Shared/Objects/Powers/Tremor.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Tremor.cpp
+GhostMaster/Shared/Objects/Powers/Vines.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Vines.cpp
+GhostMaster/Shared/Objects/Powers/Wasps.cpp,C:/work/GhostMaster/Shared/Objects/Powers/Wasps.cpp
+GhostMaster/Shared/Objects/Powers/WitchPower.cpp,C:/work/GhostMaster/Shared/Objects/Powers/WitchPower.cpp
+GhostMaster/Shared/Objects/Powers/sleep.cpp,C:/work/GhostMaster/Shared/Objects/Powers/sleep.cpp
+GhostMaster/Shared/Objects/Ribbon.cpp,C:/work/GhostMaster/Shared/Objects/Ribbon.cpp
+GhostMaster/Shared/Objects/Ribbon.h,C:/work/GhostMaster/Shared/Objects/Ribbon.h; c:/work/GhostMaster/Shared/Objects/Ribbon.h
+GhostMaster/Shared/Objects/ScreenFadeObject.cpp,C:/work/GhostMaster/Shared/Objects/ScreenFadeObject.cpp
+GhostMaster/Shared/Objects/ScreenFadeObject.h,C:/work/GhostMaster/Shared/Objects/ScreenFadeObject.h
+GhostMaster/Shared/Objects/ScriptMessage.cpp,C:/work/GhostMaster/Shared/Objects/ScriptMessage.cpp
+GhostMaster/Shared/Objects/ScriptMessage.h,c:/work/GhostMaster/Shared/Objects/ScriptMessage.h
+GhostMaster/Shared/Objects/ScriptObject.cpp,C:/work/GhostMaster/Shared/Objects/ScriptObject.cpp
+GhostMaster/Shared/Objects/ScriptObject.h,C:/work/GhostMaster/Shared/Objects/ScriptObject.h; c:/work/GhostMaster/Shared/Objects/ScriptObject.h
+GhostMaster/Shared/Objects/ShockWave.cpp,C:/work/GhostMaster/Shared/Objects/ShockWave.cpp
+GhostMaster/Shared/Objects/ShockWave.h,C:/work/GhostMaster/Shared/Objects/ShockWave.h; C:/work/GhostMaster/Shared/Objects/Shockwave.h; C:/work/GhostMaster/Shared/Objects/shockwave.h; c:/work/GhostMaster/Shared/Objects/shockwave.h
+GhostMaster/Shared/Objects/SimCam.cpp,C:/work/GhostMaster/Shared/Objects/SimCam.cpp
+GhostMaster/Shared/Objects/SimCam.h,C:/work/GhostMaster/Shared/Objects/SimCam.h
+GhostMaster/Shared/Objects/Sphere.cpp,C:/work/GhostMaster/Shared/Objects/Sphere.cpp
+GhostMaster/Shared/Objects/Sphere.h,C:/work/GhostMaster/Shared/Objects/Sphere.h
+GhostMaster/Shared/Objects/SplineCamera.cpp,C:/work/GhostMaster/Shared/Objects/SplineCamera.cpp
+GhostMaster/Shared/Objects/SplineCamera.h,C:/work/GhostMaster/Shared/Objects/SplineCamera.h
+GhostMaster/Shared/Objects/SplineEffect.cpp,C:/work/GhostMaster/Shared/Objects/SplineEffect.cpp
+GhostMaster/Shared/Objects/SplineEffect.h,C:/work/GhostMaster/Shared/Objects/SplineEffect.h; c:/work/GhostMaster/Shared/Objects/SplineEffect.h
+GhostMaster/Shared/Objects/Sprite3d.cpp,C:/work/GhostMaster/Shared/Objects/Sprite3d.cpp
+GhostMaster/Shared/Objects/Sprite3d.h,C:/work/GhostMaster/Shared/Objects/Sprite3D.h; C:/work/GhostMaster/Shared/Objects/Sprite3d.h
+GhostMaster/Shared/Objects/Target.cpp,C:/work/GhostMaster/Shared/Objects/Target.cpp
+GhostMaster/Shared/Objects/Target.h,C:/work/GhostMaster/Shared/Objects/Target.h; c:/work/GhostMaster/Shared/Objects/Target.h
+GhostMaster/Shared/Objects/Template.cpp,C:/work/GhostMaster/Shared/Objects/Template.cpp
+GhostMaster/Shared/Objects/Template.h,C:/work/GhostMaster/Shared/Objects/Template.h
+GhostMaster/Shared/Objects/TrackCam.cpp,C:/work/GhostMaster/Shared/Objects/TrackCam.cpp
+GhostMaster/Shared/Objects/TrackCam.h,C:/work/GhostMaster/Shared/Objects/TrackCam.h
+GhostMaster/Shared/Objects/TrapDoors.cpp,C:/work/GhostMaster/Shared/Objects/TrapDoors.cpp
+GhostMaster/Shared/Objects/TrapDoors.h,C:/work/GhostMaster/Shared/Objects/TrapDoors.h; c:/work/GhostMaster/Shared/Objects/TrapDoors.h
+GhostMaster/Shared/Objects/Trigger.cpp,C:/work/GhostMaster/Shared/Objects/Trigger.cpp
+GhostMaster/Shared/Objects/Trigger.h,C:/work/GhostMaster/Shared/Objects/Trigger.h
+GhostMaster/Shared/Objects/bodyanim.h,C:/work/GhostMaster/Shared/Objects/Bodyanim.h; C:/work/GhostMaster/Shared/Objects/bodyanim.h; c:/work/GhostMaster/Shared/Objects/bodyanim.h
+GhostMaster/Shared/Objects/camera.cpp,C:/work/GhostMaster/Shared/Objects/camera.cpp
+GhostMaster/Shared/Objects/entity.cpp,C:/work/GhostMaster/Shared/Objects/entity.cpp
+GhostMaster/Shared/Objects/entity.h,C:/work/GhostMaster/Shared/Objects/Entity.h; C:/work/GhostMaster/Shared/Objects/entity.h; c:/work/GhostMaster/Shared/Objects/Entity.h; c:/work/GhostMaster/Shared/Objects/entity.h
+GhostMaster/Shared/Objects/fxscript.cpp,C:/work/GhostMaster/Shared/Objects/fxscript.cpp
+GhostMaster/Shared/Objects/geomobj.h,C:/work/GhostMaster/Shared/Objects/GeomObj.h; C:/work/GhostMaster/Shared/Objects/geomobj.h; c:/work/GhostMaster/Shared/Objects/GeomObj.h; c:/work/GhostMaster/Shared/Objects/geomobj.h
+GhostMaster/Shared/Objects/object.cpp,C:/work/GhostMaster/Shared/Objects/object.cpp
+GhostMaster/Shared/Objects/particle_actions.cpp,C:/work/GhostMaster/Shared/Objects/particle_actions.cpp
+GhostMaster/Shared/Objects/swish.cpp,C:/work/GhostMaster/Shared/Objects/swish.cpp
+GhostMaster/Shared/Objects/swish.h,c:/work/GhostMaster/Shared/Objects/swish.h
+GhostMaster/Shared/System/Mem.cpp,C:/work/GhostMaster/Shared/System/Mem.cpp
+GhostMaster/Shared/System/heap.cpp,C:/work/GhostMaster/Shared/System/heap.cpp
+GhostMaster/Shared/System/heap.h,c:/work/GhostMaster/Shared/System/heap.h
+GhostMaster/Shared/System/heap_def.cpp,C:/work/GhostMaster/Shared/System/heap_def.cpp
+GhostMaster/Shared/System/shutdown.cpp,C:/work/GhostMaster/Shared/System/shutdown.cpp
+GhostMaster/Shared/UI/Animator.cpp,C:/work/GhostMaster/Shared/UI/Animator.cpp
+GhostMaster/Shared/UI/Animator.h,C:/work/GhostMaster/Shared/UI/Animator.h; C:/work/GhostMaster/Shared/UI/Items/../Animator.h; c:/work/GhostMaster/Shared/Managers/../UI/Animator.h
+GhostMaster/Shared/UI/ItemColour.cpp,C:/work/GhostMaster/Shared/UI/ItemColour.cpp
+GhostMaster/Shared/UI/ItemColour.h,C:/work/GhostMaster/Shared/UI/ItemColour.h; C:/work/GhostMaster/Shared/UI/Items/../ItemColour.h; C:/work/GhostMaster/Shared/UI/Items/../Items/../ItemColour.h; c:/work/GhostMaster/Shared/Managers/../UI/Items/../ItemColour.h
+GhostMaster/Shared/UI/ItemText.h,C:/work/GhostMaster/Shared/Managers/../UI/Items/../ItemText.h; C:/work/GhostMaster/Shared/Objects/../UI/Items/../ItemText.h; C:/work/GhostMaster/Shared/UI/Items/../ItemText.h; c:/work/GhostMaster/Shared/Managers/../UI/ItemText.h; c:/work/GhostMaster/Shared/Managers/../UI/Items/../ItemText.h
+GhostMaster/Shared/UI/Items/Image.cpp,C:/work/GhostMaster/Shared/UI/Items/Image.cpp
+GhostMaster/Shared/UI/Items/Image.h,C:/work/GhostMaster/Shared/UI/Items/Image.h; c:/work/GhostMaster/Shared/Managers/../UI/Items/Image.h
+GhostMaster/Shared/UI/Items/Item.cpp,C:/work/GhostMaster/Shared/UI/Items/Item.cpp
+GhostMaster/Shared/UI/Items/Item.h,C:/work/GhostMaster/Shared/Managers/../UI/Items/Item.h; C:/work/GhostMaster/Shared/Objects/../UI/Items/Item.h; C:/work/GhostMaster/Shared/UI/Items/../Items/Item.h; C:/work/GhostMaster/Shared/UI/Items/Item.h; c:/work/GhostMaster/Shared/Managers/../UI/Items/Item.h
+GhostMaster/Shared/UI/Items/Label.cpp,C:/work/GhostMaster/Shared/UI/Items/Label.cpp
+GhostMaster/Shared/UI/Items/Label.h,C:/work/GhostMaster/Shared/UI/Items/Label.h; c:/work/GhostMaster/Shared/Managers/../UI/Items/Label.h
+GhostMaster/Shared/UI/Items/Layout.cpp,C:/work/GhostMaster/Shared/UI/Items/Layout.cpp
+GhostMaster/Shared/UI/Items/Layout.h,C:/work/GhostMaster/Shared/UI/Items/Layout.h
+GhostMaster/Shared/UI/Items/Menu.cpp,C:/work/GhostMaster/Shared/UI/Items/Menu.cpp
+GhostMaster/Shared/UI/Items/Menu.h,C:/work/GhostMaster/Shared/Managers/../UI/Items/Menu.h; C:/work/GhostMaster/Shared/UI/Items/Menu.h; c:/work/GhostMaster/Shared/Managers/../UI/Items/Menu.h
+GhostMaster/Shared/UI/Items/Model3d.cpp,C:/work/GhostMaster/Shared/UI/Items/Model3d.cpp
+GhostMaster/Shared/UI/Items/Model3d.h,C:/work/GhostMaster/Shared/UI/Items/Model3d.h; c:/work/GhostMaster/Shared/Managers/../UI/Items/Model3d.h
+GhostMaster/Shared/UI/LayoutMgrs/ArcLayoutMgr.cpp,C:/work/GhostMaster/Shared/UI/LayoutMgrs/ArcLayoutMgr.cpp
+GhostMaster/Shared/UI/LayoutMgrs/ArcLayoutMgr.h,C:/work/GhostMaster/Shared/UI/LayoutMgrs/ArcLayoutMgr.h
+GhostMaster/Shared/UI/LayoutMgrs/FlowLayoutMgr.cpp,C:/work/GhostMaster/Shared/UI/LayoutMgrs/FlowLayoutMgr.cpp
+GhostMaster/Shared/UI/LayoutMgrs/FlowLayoutMgr.h,C:/work/GhostMaster/Shared/UI/LayoutMgrs/FlowLayoutMgr.h
+GhostMaster/Shared/UI/LayoutMgrs/GridLayoutMgr.cpp,C:/work/GhostMaster/Shared/UI/LayoutMgrs/GridLayoutMgr.cpp
+GhostMaster/Shared/UI/LayoutMgrs/GridLayoutMgr.h,C:/work/GhostMaster/Shared/UI/LayoutMgrs/GridLayoutMgr.h
+GhostMaster/Shared/UI/LayoutMgrs/LayoutMgr.cpp,C:/work/GhostMaster/Shared/UI/LayoutMgrs/LayoutMgr.cpp
+GhostMaster/Shared/UI/LayoutMgrs/LayoutMgr.h,C:/work/GhostMaster/Shared/UI/Items/../Items/../LayoutMgrs/LayoutMgr.h; C:/work/GhostMaster/Shared/UI/LayoutMgrs/LayoutMgr.h; c:/work/GhostMaster/Shared/Managers/../UI/Items/../LayoutMgrs/LayoutMgr.h
+GhostMaster/Shared/UI/LayoutObject.cpp,C:/work/GhostMaster/Shared/UI/LayoutObject.cpp
+GhostMaster/Shared/UI/LayoutObject.h,C:/work/GhostMaster/Shared/UI/Items/../LayoutObject.h; C:/work/GhostMaster/Shared/UI/LayoutObject.h; c:/work/GhostMaster/Shared/Managers/../UI/LayoutObject.h
+GhostMaster/TestCutsceneScriptObject.cpp,C:/work/GhostMaster/TestCutsceneScriptObject.cpp
+GhostMaster/TestCutsceneScriptObject.h,C:/work/GhostMaster/TestCutsceneScriptObject.h
+GhostMaster/main.cpp,C:/work/GhostMaster/main.cpp
+GhostMaster/test_script.cpp,C:/work/GhostMaster/test_script.cpp
+GhostMaster/test_script.h,C:/work/GhostMaster/test_script.h
+Spirallib/Array.h,c:/work/Spirallib/Array.h
+Spirallib/BVol.cpp,C:/work/SPIRALLIB/BVol.cpp
+Spirallib/File.h,c:/work/Spirallib/File.h
+Spirallib/List.h,c:/work/Spirallib/List.h
+Spirallib/Matrix.cpp,C:/work/SPIRALLIB/Matrix.cpp
+Spirallib/Matrix.h,C:/work/SPIRALLIB/Matrix.h; c:/work/Spirallib/Matrix.h
+Spirallib/Quat.h,c:/work/Spirallib/Quat.h
+Spirallib/Vector.cpp,C:/work/SPIRALLIB/Vector.cpp
+Spirallib/Vector.h,C:/work/SPIRALLIB/Vector.h; c:/work/Spirallib/Vector.h; c:/work/Spirallib/vector.h
+Spirallib/geom3d.cpp,C:/work/SPIRALLIB/geom3d.cpp
+Spirallib/globals.cpp,C:/work/SPIRALLIB/globals.cpp
+Spirallib/randnum.cpp,C:/work/SPIRALLIB/randnum.cpp

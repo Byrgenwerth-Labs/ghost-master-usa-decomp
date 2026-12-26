@@ -1,0 +1,13 @@
+class,method,evidence
+BaseCamera,get_dir(),"a const method that returns a member of its object: without const the compiler refuses it"
+BaseCamera,get_modelview(),"a const method that returns a member of its object: without const the compiler refuses it"
+BaseCamera,get_inverse_modelview(),"a const method that returns a member of its object: without const the compiler refuses it"
+BaseCamera,get_projection(),"a const method that returns a member of its object: without const the compiler refuses it"
+LayoutMgr,get_pos(),"a const method that returns a member of its object: without const the compiler refuses it"
+LayoutMgr,get_dir(),"a const method that returns a member of its object: without const the compiler refuses it"
+Background,get_colour(),"a const method that returns a member of its object: without const the compiler refuses it"
+Image,get_image_textures(),"a const method that returns a member of its object: without const the compiler refuses it"
+BVol,get_swept_min(),"a const method that returns a member of its object: without const the compiler refuses it"
+BVol,get_swept_max(),"a const method that returns a member of its object: without const the compiler refuses it"
+BVol,get_extents(),"a const method that returns a member of its object: without const the compiler refuses it"
+Vec4,dot3(const Vec4 &v),"0x166434 in check_point_in_a_corner: mov.s f1,f0; mov.s f0,f1; swc1; c.lt.s, the result is copied twice and compared without a second load. The compiler does that where the result of a call has another type than the variable it goes to, and const is the only difference that leaves no code. With float 3 of 256 instructions differ"

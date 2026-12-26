@@ -1,0 +1,9 @@
+function,form,text,evidence
+Vec4::set_length,empty,1,"an example: 0x1A11F0"
+AIHuman::ai_decision,empty,1,"an example: 0x194018"
+Matrix::invert,if,augmented[i][i] == 0.0,"an example: 0x234B5C"
+get_arrow_object_p,piece,arrow_handle = 0;,"an example: 2 of 13 instructions differ without it"
+get_hand_object_p,piece,obj_p != NULL => obj_p,"an example: nothing differs without it"
+get_column_light_object_p,guess,!column_light_handle,"an example: a guess without a comment"
+get_axe_object_p,guess,!axe_handle,"an example: a guess"
+view_vram,bits,2,two registers of 64 bits are written at once

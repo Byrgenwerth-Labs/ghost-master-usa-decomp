@@ -1,0 +1,8 @@
+{
+  "compilers": "~/ps2-compilers",
+  "cc": "ee-gcc2.95.3-136/lib/gcc-lib/ee/2.95.3/cc1plus.exe",
+  "as": "ee-gcc2.95.3-136/lib/gcc-lib/ee/2.95.3/Ps2EeAs.exe",
+  "cpp": "ee-gcc2.95.3-136/lib/gcc-lib/ee/2.95.3/cpp.exe",
+  "cflags": "-O2 -g -G8 -fno-exceptions",
+  "asflags": "-g -G8"
+}

@@ -1,0 +1,5 @@
+# The executable is yours to supply (orig/README.md says which one)
+orig/*
+!orig/README.md
+build/
+__pycache__/

@@ -1,0 +1,30 @@
+name,value,evidence
+_7MgcMath$PI,,"__static_initialization_and_destruction_0 (MgcMath.cpp) keeps its value in $f20 across two calls, 0x17DF84 to 0x17DFB4: only for a constant"
+_7MgcMath$TWO_PI,,the same declaration as PI
+_7MgcMath$HALF_PI,,the same declaration as PI
+_7MgcMath$INFINITY,,the same declaration as PI
+DBG_BLUE,,"SplineList::render keeps its value in $s6 across the calls of its loop (loaded once, at 0x18B200): only for a constant. With a variable at least 39 of 112 instructions differ"
+DBG_BLACK,,"not proven by itself: taken to be the same declaration as DBG_BLUE, beside which it stands"
+DBG_RED,,"not proven by itself: taken to be the same declaration as DBG_BLUE, beside which it stands"
+DBG_GREEN,,"not proven by itself: taken to be the same declaration as DBG_BLUE, beside which it stands"
+DBG_YELLOW,,"not proven by itself: taken to be the same declaration as DBG_BLUE, beside which it stands"
+DBG_PURPLE,,"not proven by itself: taken to be the same declaration as DBG_BLUE, beside which it stands"
+DBG_CYAN,,"not proven by itself: taken to be the same declaration as DBG_BLUE, beside which it stands"
+DBG_WHITE,,"not proven by itself: taken to be the same declaration as DBG_BLUE, beside which it stands"
+DBG_ORANGE,,"not proven by itself: taken to be the same declaration as DBG_BLUE, beside which it stands"
+_11LevelSelect$MAX_LEVELS_IN_GROUP,4,"the class has it as a static member, and it has no storage anywhere in the program. The loops over m_g_levels_done_in_last_group[4] go to 4"
+_11LevelSelect$LEVEL_GROUP_VOID,-1,"the class has it as a static member, and it has no storage anywhere in the program. LevelSelect::LevelSelect compares level_group with -1, m_g_current_level_group begins with -1"
+_11LevelSelect$NUM_LEVEL_GROUPS,,"it has storage (7, at 0x2AC83C), but all_levels_done and check_levels_done_in_current_group have 6, the value less one, as a number: only for a constant"
+_26ObjectiveFreeWillyAndBilly$BASEMENT_FLOOR,0,a static member without storage anywhere in the program. is_a_jail_cell and is_in_jail_cell_area compare the floor with it
+_26ObjectiveFreeWillyAndBilly$GROUND_FLOOR,1,a static member without storage anywhere in the program. is_through_security_door compares the floor with it
+_26ObjectiveFreeWillyAndBilly$FIRST_FLOOR,,a static member without storage anywhere in the program. Nothing shows its value
+_26ObjectiveFreeWillyAndBilly$OUTSIDE_SECTOR,,a static member without storage anywhere in the program. Nothing shows its value
+_26ObjectiveFreeWillyAndBilly$JAIL_CELLS_CORRIDOR_ROOM,6,a static member without storage anywhere in the program. is_in_jail_cell_area
+_26ObjectiveFreeWillyAndBilly$JAIL_CELL_1_ROOM,,a static member without storage anywhere in the program. Nothing shows its value
+_26ObjectiveFreeWillyAndBilly$JAIL_CELL_2_ROOM,12,"a static member without storage anywhere in the program. cando_actor_not_in_jail_cell_2, is_a_jail_cell"
+_26ObjectiveFreeWillyAndBilly$JAIL_CELL_3_ROOM,13,a static member without storage anywhere in the program. is_a_jail_cell
+_26ObjectiveFreeWillyAndBilly$JAIL_CELL_4_ROOM,14,a static member without storage anywhere in the program. is_a_jail_cell
+_26ObjectiveFreeWillyAndBilly$PROCESSING_ROOM,,a static member without storage anywhere in the program. Nothing shows its value
+_26ObjectiveFreeWillyAndBilly$MAIN_CORRIDOR_ROOM,,a static member without storage anywhere in the program. Nothing shows its value
+_26ObjectiveFreeWillyAndBilly$STAIR_WELL_ROOM,15,a static member without storage anywhere in the program. is_through_security_door
+_26ObjectiveFreeWillyAndBilly$CENTRAL_OFFICE_ROOM,,a static member without storage anywhere in the program. Nothing shows its value

@@ -1,0 +1,4 @@
+class,method,parameter,value,evidence
+Entity,"rotate_by(const Vec3 &axis, float degrees, const Vec3 &point)",point,"Vec3(0.0f, 0.0f, 0.0f)","both calls without a point (Entity::align_to_normal, and rotate_by's own for its children) store 0.0f three times into places of their own on the stack before they make the Vec3. With the Vec3 written in the call the three are missing, and neither function matches"
+SwordSwish,"enable(float, const Vec4 &)",1:duration,0.15f,"SwordSwish::add_node, 0x1579A8 to 0x1579BC: the stores that make the Vec4 have the line of the call, 94, and not that of swish.h, 52, and the frame has 16 bytes more. With both written in the call 216 of 711 instructions differ. The names are ours"
+SwordSwish,"enable(float, const Vec4 &)",2:colour,"Vec4(0.5f, 0.5f, 1.0f, 0.35f)","the same"

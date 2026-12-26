@@ -1,0 +1,26 @@
+{
+ "name": "Gravenville: Ghost Master Chronicles (USA, build of 2004-05-07)",
+ "exe": "SLUS_204.66",
+ "sha1": "39464f3b464ceb4c55f6c0380d5516e3b0496caa",
+ "headers": {
+  "clear_smash__4Prop": "GhostMaster/Game/prop.h",
+  "_$_14HandheldCamera": "GhostMaster/Shared/Objects/HandHeldCam.h"
+ },
+ "unsized": {
+  "frat_boyz_like_todos_gregg": "ObjectiveFratHouse::do_execute, 0x1B3CB0 and the like: `lui v1; addiu s6,v1`, two registers. With the size in the declaration the compiler takes an array of 8 bytes for small data, and the instructions differ",
+  "_26ObjectiveFreeWillyAndBilly$luke_like_todos": "the static initialiser of FreeWillyAndBilly.cpp, for the same reason",
+  "_26ObjectiveFreeWillyAndBilly$dr_begley_like_todos": "the same"
+ },
+ "unsized_why": "arrays that the original's headers declared without their size",
+ "aligned": {
+  "sceGifTag": "DMASelectMipMap clears a local one with sq (0x221808) and copies it with lq (0x2218C0), as SetDrawBuffersSmall does (0x211D8C). Sony's headers have it, too",
+  "sceGsLoadImage": "the same: Sony's headers have it, too",
+  "mc_jmp_entry_t": "mc_jump_table (RenderMgr.cpp) is a multiple of 16 and is sent to the vector unit"
+ },
+ "aligned_why": "structures that begin at a multiple of 16 without a record that shows it",
+ "narrow": {
+  "SetDrawBuffersSmall": {"zpsm": "its copy in a register is recorded as short zpsm. With int 27 of 172 instructions differ"}
+ },
+ "narrow_why": "parameters of type short that are handed over on the stack, where all are recorded as int",
+ "headers_why": "functions whose own lines name this header, but whose first line or the file named in front of them is another header"
+}

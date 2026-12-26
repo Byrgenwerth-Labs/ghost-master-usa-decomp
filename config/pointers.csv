@@ -1,0 +1,29 @@
+class,member,of,parameters,evidence
+states_t,state_init_fp,Actor,,"actor_state_table (actor.cpp) has methods of Actor in it: init_stand, init_walk"
+states_t,state_control_fp,Actor,,"actor_state_table (actor.cpp) has methods of Actor in it: stand, walk"
+state_condition_t,state_condition_fp,Actor,,"guess: it stands in Actor.h in front of states_t, whose pointers are those of Actor. Nothing in the executable uses it"
+AIHuman,m_state_fp,AIHuman,,"its own class, as the other AI classes have it"
+AIGhost,m_state_fp,AIGhost,,"its own class, as the other AI classes have it"
+AIDarkling,m_state_fp,AIDarkling,,"its own class, as the other AI classes have it"
+AIStayKold,m_state_fp,AIStayKold,,"its own class, as the other AI classes have it"
+Actor,m_state_fp,Actor,,"actor_state_table (actor.cpp) has methods of Actor in it"
+BaseAI,m_ai_callback_p,,"BaseAI *, AICallbackData","set_ai_callback stores its parameter there, whose mangled name says PFP6BaseAIG14AICallbackData_v"
+BaseAI,get_ai_callback(),,"BaseAI *, AICallbackData","it returns m_ai_callback_p"
+Item,m_action_listener_callback,,"Item *, int","add_action_listener stores its parameter there, whose mangled name says PFP4Itemi_v"
+Item,get_action_listener(),,"Item *, int","it returns m_action_listener_callback"
+Actor,m_can_unlock_door_callback,,"Actor *, GeometryObject *","check_near_door calls it with both, and ghost_breakers_can_unlock_door(Actor *, GeometryObject *) is one of its values"
+FindpathStatus,m_process_navigation_fp,,"Entity *","set_process_navigation_fp takes a void (*)(Entity *): its mangled name ends in PFP6Entity_v"
+FindpathStatus,findpath_cost_function_fp,,"FindpathStatus *, ANode *, ANode *","set_cost_function_pointer stores generic_, test_ and hero_findpath_cost_function in it, which have these parameters"
+human_t,m_power_hit_callback_fp,,Actor *,"BaseAI::power_hit_human stores ghost_power_table[].callback_fp there, a void (*)(Actor *), and AIHuman::check_scared calls it with the person"
+Menu,m_movement_listener_callback,,"Item *, float","add_movement_listener stores its parameter there, whose mangled name says PFP4Itemf_P4Item"
+EntityAnimator,m_callback,,"EntityAnimator *, int","set_callback stores its parameter there, whose type the record of the class has with both"
+Waveform,m_eval_fp,,float,"Waveform::init sets it to wave_eval_sin and the others, and Waveform::get_at calls it with a float"
+HeapManager,m_shut_down_fp,,char *,"HeapManager::initialise stores its parameter there, a void (*)(char *)"
+HeapManager,m_debug_print_fp,,char *,the same
+HeapNode,m_move_fp,,"Heap *, HeapNode *, void *","Heap::cleanup calls it with this, the node and the new address"
+Heap,m_allocate_user_memory_fp,,ulong,Heap::initialise stores its parameter there
+Heap,m_free_user_memory_fp,,void *,the same
+Heap,m_move_user_memory_fp,,"void *, void *, ulong",the same
+ps2pad,mFsmState,,ps2pad *,"the states are static functions with this parameter, and ps2pad::update calls it with this"
+sceSifEndFunc,,,void *,as in Sony's sifrpc.h; SOUND_SIFTransfer hands SOUND_JP(void *) over
+sceSifRpcFunc,,,"u_int, void *, int",as in Sony's sifrpc.h; SOUND_InitFastLoad hands SOUND_FASTLOAD_RPC over

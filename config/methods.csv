@@ -1,0 +1,31 @@
+class,method,declared,evidence
+Vif1_packet,constructor,yes,"vif1.h:73 sets two members where vif1.cpp makes its global vifpacket. A constructor that the compiler makes would do nothing"
+SceneGraph,constructor,yes,"SceneGraph.h:203 sets m_num_sectors and m_level_p to 0 where SceneGraph.cpp makes its global g_scene_graph. A constructor that the compiler makes would do nothing"
+BaseResourceSet,constructor,yes,"ResourceMgr.h:57 sets m_initialised to 0 where BaseBody.cpp and BodyAnim.cpp make their global sets. A constructor that the compiler makes would do nothing"
+AnimState,constructor,yes,"from the records alone, no instruction shows it: BaseBody::BaseBody has for each of its four AnimState a block for each of the eleven Vec4 and one more, empty, the body of a constructor of its own"
+Background,constructor,yes,"Item.h:76 sets m_image_textures_p and the colour to 0 where Item::Item makes m_background. A constructor that the compiler makes would do nothing"
+MCInterface,constructor,yes,"MemCardInterface.h:129 sets m_current_slot to -1 and empties m_save_name where MemCardInterface.cpp makes its global g_mci. A constructor that the compiler makes would do nothing"
+EntityAnimator,constructor,yes,"Objective.h:88 sets m_flags, m_object_handle and m_callback to 0 where BaseObjective::BaseObjective makes its animators. A constructor that the compiler makes would do nothing"
+File,constructor,yes,"File.h:36 sets file_handle, mem_p, eom_p and type to 0 where run_effect, load_effect and pre_load_psys_data declare their File. A constructor that the compiler makes would do nothing"
+BaseResourceSet,load_file,pure,"no body of it is in the game, and neither is this class's table. BaseBody.cpp, BodyAnim.cpp, fxscript.cpp and Template.cpp each have a copy of its type information (__tf15BaseResourceSet), which the compiler only writes there when no virtual function of the class has a body elsewhere"
+BaseResourceSet,free_file,pure,"the same"
+List,Element::Element,inline,"List.h's lines of it stand inside functions of optimised files (push__13ItemContainerP4Item for AddToTail and InsertPrev), and no copy of it stands by itself there"
+List,Element::~Element,inline,"List.h's lines of it stand inside functions of optimised files (push__13ItemContainerP4Item for AddToTail and InsertPrev), and no copy of it stands by itself there"
+List,Element::Remove,inline,"List.h's lines of it stand inside functions of optimised files (push__13ItemContainerP4Item for AddToTail and InsertPrev), and no copy of it stands by itself there"
+List,Element::InsertNext,inline,"List.h's lines of it stand inside functions of optimised files (push__13ItemContainerP4Item for AddToTail and InsertPrev), and no copy of it stands by itself there"
+List,Element::InsertPrev,inline,"List.h's lines of it stand inside functions of optimised files (push__13ItemContainerP4Item for AddToTail and InsertPrev), and no copy of it stands by itself there"
+List,Head,inline,"List.h's lines of it stand inside functions of optimised files (push__13ItemContainerP4Item for AddToTail and InsertPrev), and no copy of it stands by itself there"
+List,Tail,inline,"List.h's lines of it stand inside functions of optimised files (push__13ItemContainerP4Item for AddToTail and InsertPrev), and no copy of it stands by itself there"
+List,IsEnd,inline,"List.h's lines of it stand inside functions of optimised files (push__13ItemContainerP4Item for AddToTail and InsertPrev), and no copy of it stands by itself there"
+List,AddToHead,inline,"List.h's lines of it stand inside functions of optimised files (push__13ItemContainerP4Item for AddToTail and InsertPrev), and no copy of it stands by itself there"
+List,AddToTail,inline,"List.h's lines of it stand inside functions of optimised files (push__13ItemContainerP4Item for AddToTail and InsertPrev), and no copy of it stands by itself there"
+List,AddSorted,inline,"List.h's lines of it stand inside functions of optimised files (push__13ItemContainerP4Item for AddToTail and InsertPrev), and no copy of it stands by itself there"
+List,RemoveTail,inline,"List.h's lines 165 to 169 stand inside CheatMgr::remove_cheats, and no copy of it is in the game"
+DefineSymbol,constructor,yes,PreProc.h:93 sets m_flags to 0 where PreProc.cpp makes its table define_table (0x183368). A constructor that the compiler makes would do nothing
+BaseFileMgr,open_file,pure,"nothing in the game defines it, and FileMgr.cpp has a copy of the class's type information (__tf11BaseFileMgr, 0x211140)"
+BaseFileMgr,read_file,pure,the same
+BaseFileMgr,close_file,pure,the same
+BaseFileMgr,write_file,pure,the same
+BaseFileMgr,get_file_size,pure,the same
+BaseFileMgr,seek_file,pure,the same
+BaseTexture,constructor,yes,BaseTexture.h:70 to 79 set six members where TextureMgr::create_render_texture (0x220F68) and create_frame_buffer_texture (0x22110C) make a Texture. A constructor that the compiler makes would do nothing
