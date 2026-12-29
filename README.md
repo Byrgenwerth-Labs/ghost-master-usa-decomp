@@ -120,11 +120,13 @@ The map and the figures count the code that this project decompiles: 1,209,452 o
 
 | What | Functions | Bytes | |
 |---|---|---|---|
-| Libraries that come with the tools: Sony's, the C library, GCC's | 1182 | 231,660 | part of every PS2 game |
+| Libraries that come with the tools: Sony's, the C library, GCC's | 937 | 137,804 | part of every PS2 game |
 | Copies of inline functions, which the source has once | 657 | 55,508 | `copy` in `config/functions.csv` |
 | Without a name: the space between functions, and small pieces of the libraries |  | 11,824 |  |
 
 The programs for the vector units, 20,176 bytes among the data, are here: 4 files in [`vu/`](vu), in the language of Sony's assembler. `python tools/vu.py check orig/SLUS_204.66 vu` compares them with the original, and all are identical. The figures don't count them.
+
+More of the program's code is in [`named/`](named), compared by the functions' names alone, because it has no debug info or isn't the studio's: the C library (newlib 1.8.2) and GCC's own functions, not all of them. Of its 245 functions 220 match (69,804 bytes), with everything they refer to; 25 still differ. `python tools/named.py` compiles and compares them, and [`config/named.csv`](config/named.csv) lists each with its state. These are first versions; the names of types, members, parameters and of some files are ours. The figures don't count them. newlib and GCC's library are other people's work under their own licences: `named/newlib/COPYING.NEWLIB`, `named/newlib/COPYING.GCC` and the heads of the files.
 
 [`config/left_out.csv`](config/left_out.csv) names every function of it.
 
@@ -137,7 +139,7 @@ The programs for the vector units, 20,176 bytes among the data, are here: 4 file
 `src/` is the original's `C:/work/`: `GhostMaster/Game` has the game itself, with the objectives of the levels in `Objective`; `GhostMaster/Shared` what was meant for several machines (people and ghosts, effects, cameras, menus, finding the way), with the ghosts' powers in `Objects/Powers`; `GhostMaster/PS2` what is this machine's own; and `Spirallib` the mathematics and the lists. The files keep the spelling of the debug info.
 An inline function of a header stands in that header; its class stands in `include/types.h`. The compiler leaves a copy of such a function in every file that needs one. One copy counts; the 657 others are compared as well.
 
-**Left out:** Sony's libraries, the C library and the compiler's own, which have no debug info.
+**In `named/`:** part of the C library and of the compiler's own functions. **Left out:** the rest of them and Sony's libraries, which have no debug info.
 
 </details>
 <details>
