@@ -112,6 +112,20 @@ In a few places the original only shows that something stood there, not what: a 
 
 </details>
 <details>
+<summary><b>What is missing</b></summary>
+
+The map and the figures count the code that this project decompiles: 1,209,452 of the 1,508,444 bytes of code in the executable (80%). The rest isn't here:
+
+| What | Functions | Bytes | |
+|---|---|---|---|
+| Libraries that come with the tools: Sony's, the C library, GCC's | 1182 | 231,660 | part of every PS2 game |
+| Copies of inline functions, which the source has once | 657 | 55,508 | `copy` in `config/functions.csv` |
+| Without a name: the space between functions, and small pieces of the libraries |  | 11,824 |  |
+
+[`config/left_out.csv`](config/left_out.csv) names every function of it.
+
+</details>
+<details>
 <summary><b>Which files</b></summary>
 
 `src/` is the original's `C:/work/`: `GhostMaster/Game` has the game itself, with the objectives of the levels in `Objective`; `GhostMaster/Shared` what was meant for several machines (people and ghosts, effects, cameras, menus, finding the way), with the ghosts' powers in `Objects/Powers`; `GhostMaster/PS2` what is this machine's own; and `Spirallib` the mathematics and the lists. The files keep the spelling of the debug info.
