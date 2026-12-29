@@ -1,0 +1,570 @@
+; Ghost Master | VU0 vertex skinning with one to four bone influences
+; This self-contained DMAend chain loads 471 pairs. Vif1_packet::send_micro_code_vif0
+; in vif1.cpp programs D0_TADR and starts a VIF0 chain. It is a possible sender.
+; No call passing vu0_code_begin was found in src/ or in the executable. Whether
+; this version uses the program at runtime is unknown.
+;
+; vu0_code_setup reads qword 0 into VI12..15. Nonzero X, Y, Z and W select the
+; four-, three-, two- and one-bone groups in that order. The end_bones entries
+; stop with E before the branch into each group. Qwords 1..16 hold up to four
+; transforms, each with three dot-product vectors and a translation (VF16..31).
+; VI01 walks the data from qword 17. VI11 counts limbs and VI10 counts vertices.
+;
+; .vudata +0x04000..+0x04ed0  (3792 bytes)
+; EE addresses are bytes. MPG and branch addresses count instruction pairs.
+; Inside MPG, _$name is the EE label and name is the VU branch target.
+    .data
+
+vu0_code_begin:
+    DMAend 236
+    VIFNOP
+
+    ; .DVP.overlay..0x0.2323101539.28.0
+    MPG 0x000, *  ; 256 pairs
+
+_$vu0_code_setup:
+vu0_code_setup:
+    NOP                                       NOP
+    NOP                                       IADD VI01, VI00, VI00
+    NOP                                       ILW.x VI12, 0(VI01)
+    NOP                                       ILW.y VI13, 0(VI01)
+    NOP                                       ILW.z VI14, 0(VI01)
+    NOP                                       ILW.w VI15, 0(VI01)
+    NOP                                       IBNE VI12, VI00, end_bones4
+    NOP                                       NOP
+    NOP                                       IBNE VI13, VI00, end_bones3
+    NOP                                       NOP
+    NOP                                       IBNE VI14, VI00, end_bones2
+    NOP                                       NOP
+    NOP                                       IBNE VI15, VI00, end_bones1
+    NOP                                       NOP
+
+_$vu0_code_end:
+vu0_code_end:
+    NOP[E]                                    NOP
+    NOP                                       NOP
+    NOP                                       B vu0_code_setup
+    NOP                                       NOP
+
+_$bones1:
+bones1:
+    NOP                                       NOP
+    NOP                                       IADDIU VI01, VI00, 17
+    NOP                                       ILW.x VI11, -17(VI01)
+    NOP                                       LQ.xyzw VF16, -16(VI01)
+    NOP                                       LQ.xyzw VF17, -15(VI01)
+    NOP                                       LQ.xyzw VF18, -14(VI01)
+    NOP                                       LQ.xyzw VF19, -13(VI01)
+
+; Each limb starts with a count and weights. The vertex records alternate
+; input and result qwords. The one-bone case writes the transform directly.
+_$limbs_bones1:
+limbs_bones1:
+    NOP                                       ILW.x VI10, 0(VI01)
+    NOP                                       IADDIU VI01, VI01, 1
+    NOP                                       LQI.xyzw VF15, (VI01++)
+    NOP                                       MR32.xyzw VF12, VF00
+
+_$weights_bones1:
+weights_bones1:
+    NOP                                       LQ.xyzw VF01, 0(VI01)
+    NOP                                       LQ.xyzw VF02, 0(VI01)
+    NOP                                       LQI.xyzw VF03, (VI01++)
+    MUL.xyz VF04, VF01, VF16                  MR32.xyzw VF13, VF12
+    MUL.xyz VF05, VF01, VF17                  NOP
+    MUL.xyz VF06, VF01, VF18                  NOP
+    NOP                                       NOP
+    NOP                                       MR32.xyzw VF14, VF13
+    ADDAx.y ACC, VF05, VF05x                  NOP
+    MADDz.y VF03, VF13, VF05z                 NOP
+    ADDAy.x ACC, VF04, VF04y                  NOP
+    MADDz.x VF03, VF14, VF04z                 NOP
+    ADDAy.z ACC, VF06, VF06y                  NOP
+    MADDx.z VF03, VF12, VF06x                 NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF03, VF19, VF03                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       IADDI VI10, VI10, -1
+    NOP                                       SQI.xyzw VF03, (VI01++)
+    NOP                                       IBNE VI10, VI00, weights_bones1
+    NOP                                       NOP
+    NOP                                       ILW.x VI10, -2(VI02)
+    NOP                                       IADDI VI11, VI11, -1
+    NOP                                       NOP
+    NOP                                       IBNE VI11, VI00, limbs_bones1
+    NOP                                       NOP
+    NOP                                       IADDI VI15, VI15, -1
+    NOP                                       NOP
+    NOP                                       IBNE VI15, VI00, end_bones1
+    NOP                                       NOP
+    NOP                                       B vu0_code_end
+    NOP                                       NOP
+
+; Initialize the read cursor VI02 at the first input vertex. The branch
+; after the stop is the continuation for the next run.
+_$end_bones1:
+end_bones1:
+    NOP                                       IADDIU VI02, VI00, 19
+    NOP                                       ILW.x VI11, -17(VI02)
+    NOP                                       ILW.x VI10, -2(VI02)
+    NOP[E]                                    NOP
+    NOP                                       NOP
+    NOP                                       B bones1
+    NOP                                       NOP
+
+_$bones2:
+bones2:
+    NOP                                       NOP
+    NOP                                       IADDIU VI01, VI00, 17
+    NOP                                       ILW.x VI11, -17(VI01)
+    NOP                                       LQ.xyzw VF16, -16(VI01)
+    NOP                                       LQ.xyzw VF17, -15(VI01)
+    NOP                                       LQ.xyzw VF18, -14(VI01)
+    NOP                                       LQ.xyzw VF19, -13(VI01)
+    NOP                                       LQ.xyzw VF20, -12(VI01)
+    NOP                                       LQ.xyzw VF21, -11(VI01)
+    NOP                                       LQ.xyzw VF22, -10(VI01)
+    NOP                                       LQ.xyzw VF23, -9(VI01)
+
+_$limbs_bones2:
+limbs_bones2:
+    NOP                                       ILW.x VI10, 0(VI01)
+    NOP                                       IADDIU VI01, VI01, 1
+    NOP                                       LQI.xyzw VF15, (VI01++)
+
+; VF01 keeps the input position. VF02 begins at that position and adds
+; weight * (transformed position - input) for each bone. VF15 supplies
+; the weights. The longer loops below extend this to three and four terms.
+_$weights_bones2:
+weights_bones2:
+    NOP                                       MR32.xyzw VF12, VF00
+    NOP                                       LQ.xyzw VF01, 0(VI01)
+    NOP                                       LQI.xyzw VF02, (VI01++)
+    NOP                                       MOVE.xyzw VF03, VF00
+    NOP                                       NOP
+    MUL.xyz VF04, VF01, VF16                  MR32.xyzw VF13, VF12
+    MUL.xyz VF05, VF01, VF17                  NOP
+    MUL.xyz VF06, VF01, VF18                  NOP
+    NOP                                       NOP
+    NOP                                       MR32.xyzw VF14, VF13
+    ADDAx.y ACC, VF05, VF05x                  NOP
+    MADDz.y VF03, VF13, VF05z                 NOP
+    ADDAy.x ACC, VF04, VF04y                  NOP
+    MADDz.x VF03, VF14, VF04z                 NOP
+    ADDAy.z ACC, VF06, VF06y                  NOP
+    MADDx.z VF03, VF12, VF06x                 NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF03, VF19, VF03                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    SUB.xyz VF03, VF03, VF01                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MULx.xyz VF03, VF03, VF15x                NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF02, VF02, VF03                  NOP
+    MUL.xyz VF04, VF01, VF20                  NOP
+    MUL.xyz VF05, VF01, VF21                  NOP
+    MUL.xyz VF06, VF01, VF22                  NOP
+    NOP                                       NOP
+    ADDAy.x ACC, VF04, VF04y                  NOP
+    MADDz.x VF03, VF14, VF04z                 NOP
+    ADDAx.y ACC, VF05, VF05x                  NOP
+    MADDz.y VF03, VF13, VF05z                 NOP
+    ADDAy.z ACC, VF06, VF06y                  NOP
+    MADDx.z VF03, VF12, VF06x                 NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF03, VF23, VF03                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    SUB.xyz VF03, VF03, VF01                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MULy.xyz VF03, VF03, VF15y                NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF02, VF02, VF03                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       IADDI VI10, VI10, -1
+    NOP                                       SQI.xyzw VF02, (VI01++)
+    NOP                                       IBNE VI10, VI00, weights_bones2
+    NOP                                       NOP
+    NOP                                       ILW.x VI10, -2(VI02)
+    NOP                                       IADDI VI11, VI11, -1
+    NOP                                       NOP
+    NOP                                       IBNE VI11, VI00, limbs_bones2
+    NOP                                       NOP
+    NOP                                       IADDI VI14, VI14, -1
+    NOP                                       NOP
+    NOP                                       IBNE VI14, VI00, end_bones2
+    NOP                                       NOP
+    NOP                                       IBNE VI15, VI00, end_bones1
+    NOP                                       NOP
+    NOP                                       B vu0_code_end
+    NOP                                       NOP
+
+_$end_bones2:
+end_bones2:
+    NOP                                       IADDIU VI02, VI00, 19
+    NOP                                       ILW.x VI11, -17(VI02)
+    NOP                                       ILW.x VI10, -2(VI02)
+    NOP[E]                                    NOP
+    NOP                                       NOP
+    NOP                                       B bones2
+    NOP                                       NOP
+
+_$bones3:
+bones3:
+    NOP                                       NOP
+    NOP                                       IADDIU VI01, VI00, 17
+    NOP                                       ILW.x VI11, -17(VI01)
+    NOP                                       LQ.xyzw VF16, -16(VI01)
+    NOP                                       LQ.xyzw VF17, -15(VI01)
+    NOP                                       LQ.xyzw VF18, -14(VI01)
+    NOP                                       LQ.xyzw VF19, -13(VI01)
+    NOP                                       LQ.xyzw VF20, -12(VI01)
+    NOP                                       LQ.xyzw VF21, -11(VI01)
+    NOP                                       LQ.xyzw VF22, -10(VI01)
+    NOP                                       LQ.xyzw VF23, -9(VI01)
+    NOP                                       LQ.xyzw VF24, -8(VI01)
+    NOP                                       LQ.xyzw VF25, -7(VI01)
+    NOP                                       LQ.xyzw VF26, -6(VI01)
+    NOP                                       LQ.xyzw VF27, -5(VI01)
+
+_$limbs_bones3:
+limbs_bones3:
+    NOP                                       ILW.x VI10, 0(VI01)
+    NOP                                       IADDIU VI01, VI01, 1
+    NOP                                       LQI.xyzw VF15, (VI01++)
+
+_$weights_bones3:
+weights_bones3:
+    NOP                                       MR32.xyzw VF12, VF00
+    NOP                                       LQ.xyzw VF01, 0(VI01)
+    NOP                                       LQI.xyzw VF02, (VI01++)
+    NOP                                       MOVE.xyzw VF03, VF00
+    NOP                                       NOP
+    MUL.xyz VF04, VF01, VF16                  MR32.xyzw VF13, VF12
+    MUL.xyz VF05, VF01, VF17                  NOP
+    MUL.xyz VF06, VF01, VF18                  NOP
+    NOP                                       NOP
+    NOP                                       MR32.xyzw VF14, VF13
+    ADDAx.y ACC, VF05, VF05x                  NOP
+    MADDz.y VF03, VF13, VF05z                 NOP
+    ADDAy.x ACC, VF04, VF04y                  NOP
+    MADDz.x VF03, VF14, VF04z                 NOP
+    ADDAy.z ACC, VF06, VF06y                  NOP
+    MADDx.z VF03, VF12, VF06x                 NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF03, VF19, VF03                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    SUB.xyz VF03, VF03, VF01                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MULx.xyz VF03, VF03, VF15x                NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF02, VF02, VF03                  NOP
+    MUL.xyz VF04, VF01, VF20                  NOP
+    MUL.xyz VF05, VF01, VF21                  NOP
+    MUL.xyz VF06, VF01, VF22                  NOP
+    NOP                                       NOP
+    ADDAy.x ACC, VF04, VF04y                  NOP
+    MADDz.x VF03, VF14, VF04z                 NOP
+    ADDAx.y ACC, VF05, VF05x                  NOP
+    MADDz.y VF03, VF13, VF05z                 NOP
+    ADDAy.z ACC, VF06, VF06y                  NOP
+    MADDx.z VF03, VF12, VF06x                 NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF03, VF23, VF03                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    SUB.xyz VF03, VF03, VF01                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MULy.xyz VF03, VF03, VF15y                NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF02, VF02, VF03                  NOP
+    MUL.xyz VF04, VF01, VF24                  NOP
+    MUL.xyz VF05, VF01, VF25                  NOP
+    MUL.xyz VF06, VF01, VF26                  NOP
+    NOP                                       NOP
+    ADDAy.x ACC, VF04, VF04y                  NOP
+    MADDz.x VF03, VF14, VF04z                 NOP
+    ADDAx.y ACC, VF05, VF05x                  NOP
+    MADDz.y VF03, VF13, VF05z                 NOP
+    ADDAy.z ACC, VF06, VF06y                  NOP
+    MADDx.z VF03, VF12, VF06x                 NOP
+    NOP                                       NOP
+    .EndMPG
+    VIFNOP
+
+    ; .DVP.overlay..0x800.345746067.410.1
+    MPG 0x100, 215
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF03, VF27, VF03                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    SUB.xyz VF03, VF03, VF01                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MULz.xyz VF03, VF03, VF15z                NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF02, VF02, VF03                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       IADDI VI10, VI10, -1
+    NOP                                       SQI.xyzw VF02, (VI01++)
+    NOP                                       IBNE VI10, VI00, weights_bones3
+    NOP                                       NOP
+    NOP                                       ILW.x VI10, -2(VI02)
+    NOP                                       IADDI VI11, VI11, -1
+    NOP                                       NOP
+    NOP                                       IBNE VI11, VI00, limbs_bones3
+    NOP                                       NOP
+    NOP                                       IADDI VI13, VI13, -1
+    NOP                                       NOP
+    NOP                                       IBNE VI13, VI00, end_bones3
+    NOP                                       NOP
+    NOP                                       IBNE VI14, VI00, end_bones2
+    NOP                                       NOP
+    NOP                                       IBNE VI15, VI00, end_bones1
+    NOP                                       NOP
+    NOP                                       B vu0_code_end
+    NOP                                       NOP
+
+_$end_bones3:
+end_bones3:
+    NOP                                       IADDIU VI02, VI00, 19
+    NOP                                       ILW.x VI11, -17(VI02)
+    NOP                                       ILW.x VI10, -2(VI02)
+    NOP[E]                                    NOP
+    NOP                                       NOP
+    NOP                                       B bones3
+    NOP                                       NOP
+
+_$bones4:
+bones4:
+    NOP                                       NOP
+    NOP                                       IADDIU VI01, VI00, 17
+    NOP                                       ILW.x VI11, -17(VI01)
+    NOP                                       LQ.xyzw VF16, -16(VI01)
+    NOP                                       LQ.xyzw VF17, -15(VI01)
+    NOP                                       LQ.xyzw VF18, -14(VI01)
+    NOP                                       LQ.xyzw VF19, -13(VI01)
+    NOP                                       LQ.xyzw VF20, -12(VI01)
+    NOP                                       LQ.xyzw VF21, -11(VI01)
+    NOP                                       LQ.xyzw VF22, -10(VI01)
+    NOP                                       LQ.xyzw VF23, -9(VI01)
+    NOP                                       LQ.xyzw VF24, -8(VI01)
+    NOP                                       LQ.xyzw VF25, -7(VI01)
+    NOP                                       LQ.xyzw VF26, -6(VI01)
+    NOP                                       LQ.xyzw VF27, -5(VI01)
+    NOP                                       LQ.xyzw VF28, -4(VI01)
+    NOP                                       LQ.xyzw VF29, -3(VI01)
+    NOP                                       LQ.xyzw VF30, -2(VI01)
+    NOP                                       LQ.xyzw VF31, -1(VI01)
+
+_$limbs_bones4:
+limbs_bones4:
+    NOP                                       ILW.x VI10, 0(VI01)
+    NOP                                       IADDIU VI01, VI01, 1
+    NOP                                       LQI.xyzw VF15, (VI01++)
+
+_$weights_bones4:
+weights_bones4:
+    NOP                                       MR32.xyzw VF12, VF00
+    NOP                                       LQ.xyzw VF01, 0(VI01)
+    NOP                                       LQI.xyzw VF02, (VI01++)
+    NOP                                       MOVE.xyzw VF03, VF00
+    NOP                                       NOP
+    MUL.xyz VF04, VF01, VF16                  MR32.xyzw VF13, VF12
+    MUL.xyz VF05, VF01, VF17                  NOP
+    MUL.xyz VF06, VF01, VF18                  NOP
+    NOP                                       NOP
+    NOP                                       MR32.xyzw VF14, VF13
+    ADDAx.y ACC, VF05, VF05x                  NOP
+    MADDz.y VF03, VF13, VF05z                 NOP
+    ADDAy.x ACC, VF04, VF04y                  NOP
+    MADDz.x VF03, VF14, VF04z                 NOP
+    ADDAy.z ACC, VF06, VF06y                  NOP
+    MADDx.z VF03, VF12, VF06x                 NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF03, VF19, VF03                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    SUB.xyz VF03, VF03, VF01                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MULx.xyz VF03, VF03, VF15x                NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF02, VF02, VF03                  NOP
+    MUL.xyz VF04, VF01, VF20                  NOP
+    MUL.xyz VF05, VF01, VF21                  NOP
+    MUL.xyz VF06, VF01, VF22                  NOP
+    NOP                                       NOP
+    ADDAy.x ACC, VF04, VF04y                  NOP
+    MADDz.x VF03, VF14, VF04z                 NOP
+    ADDAx.y ACC, VF05, VF05x                  NOP
+    MADDz.y VF03, VF13, VF05z                 NOP
+    ADDAy.z ACC, VF06, VF06y                  NOP
+    MADDx.z VF03, VF12, VF06x                 NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF03, VF23, VF03                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    SUB.xyz VF03, VF03, VF01                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MULy.xyz VF03, VF03, VF15y                NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF02, VF02, VF03                  NOP
+    MUL.xyz VF04, VF01, VF24                  NOP
+    MUL.xyz VF05, VF01, VF25                  NOP
+    MUL.xyz VF06, VF01, VF26                  NOP
+    NOP                                       NOP
+    ADDAy.x ACC, VF04, VF04y                  NOP
+    MADDz.x VF03, VF14, VF04z                 NOP
+    ADDAx.y ACC, VF05, VF05x                  NOP
+    MADDz.y VF03, VF13, VF05z                 NOP
+    ADDAy.z ACC, VF06, VF06y                  NOP
+    MADDx.z VF03, VF12, VF06x                 NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF03, VF27, VF03                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    SUB.xyz VF03, VF03, VF01                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MULz.xyz VF03, VF03, VF15z                NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF02, VF02, VF03                  NOP
+    MUL.xyz VF04, VF01, VF28                  NOP
+    MUL.xyz VF05, VF01, VF29                  NOP
+    MUL.xyz VF06, VF01, VF30                  NOP
+    NOP                                       NOP
+    ADDAy.x ACC, VF04, VF04y                  NOP
+    MADDz.x VF03, VF14, VF04z                 NOP
+    ADDAx.y ACC, VF05, VF05x                  NOP
+    MADDz.y VF03, VF13, VF05z                 NOP
+    ADDAy.z ACC, VF06, VF06y                  NOP
+    MADDx.z VF03, VF12, VF06x                 NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF03, VF31, VF03                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    SUB.xyz VF03, VF03, VF01                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MULw.xyz VF03, VF03, VF15w                NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF02, VF02, VF03                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       IADDI VI10, VI10, -1
+    NOP                                       SQI.xyzw VF02, (VI01++)
+    NOP                                       IBNE VI10, VI00, weights_bones4
+    NOP                                       NOP
+    NOP                                       ILW.x VI10, -2(VI02)
+    NOP                                       IADDI VI11, VI11, -1
+    NOP                                       NOP
+    NOP                                       IBNE VI11, VI00, limbs_bones4
+    NOP                                       NOP
+    NOP                                       IADDI VI12, VI12, -1
+    NOP                                       NOP
+    NOP                                       IBNE VI12, VI00, end_bones4
+    NOP                                       NOP
+    NOP                                       IBNE VI13, VI00, end_bones3
+    NOP                                       NOP
+    NOP                                       IBNE VI14, VI00, end_bones2
+    NOP                                       NOP
+    NOP                                       IBNE VI15, VI00, end_bones1
+    NOP                                       NOP
+    NOP                                       B vu0_code_end
+    NOP                                       NOP
+
+_$end_bones4:
+end_bones4:
+    NOP                                       IADDIU VI02, VI00, 19
+    NOP                                       ILW.x VI11, -17(VI02)
+    NOP                                       ILW.x VI10, -2(VI02)
+    NOP[E]                                    NOP
+    NOP                                       NOP
+    NOP                                       B bones4
+    NOP                                       NOP
+
+; Read the result at VI02+1 into VF31. At the end of a limb skip the next
+; count and weight vector before returning via E.
+_$vu0_get_next_vert:
+vu0_get_next_vert:
+    NOP                                       LQ.xyzw VF31, 1(VI02)
+    NOP                                       IADDI VI10, VI10, -1
+    NOP                                       IADDIU VI02, VI02, 2
+    NOP                                       IBNE VI10, VI00, vu0_get_next_vert_ende
+    NOP                                       NOP
+    NOP                                       ILW.x VI10, 0(VI02)
+    NOP                                       IADDIU VI02, VI02, 2
+
+_$vu0_get_next_vert_ende:
+vu0_get_next_vert_ende:
+    NOP[E]                                    NOP
+    NOP                                       NOP
+    .space 8  ; Zero pair (ADDx and LQ, both masks empty)
+    .EndMPG
+    .EndDmaData

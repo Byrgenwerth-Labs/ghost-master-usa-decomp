@@ -124,6 +124,8 @@ The map and the figures count the code that this project decompiles: 1,209,452 o
 | Copies of inline functions, which the source has once | 657 | 55,508 | `copy` in `config/functions.csv` |
 | Without a name: the space between functions, and small pieces of the libraries |  | 11,824 |  |
 
+The programs for the vector units, 20,176 bytes among the data, are here: 4 files in [`vu/`](vu), in the language of Sony's assembler. `python tools/vu.py check orig/SLUS_204.66 vu` compares them with the original, and all are identical. The figures don't count them.
+
 [`config/left_out.csv`](config/left_out.csv) names every function of it.
 
 **Before any code is left out of this project, for whatever reason, the project's owner has to be asked.** That goes for people and for AI agents alike.

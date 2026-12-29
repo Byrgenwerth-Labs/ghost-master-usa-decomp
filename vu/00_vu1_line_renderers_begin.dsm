@@ -1,0 +1,481 @@
+; Ghost Master | VU1 debug lines in world space
+; DebugDraw.cpp, add_world_space_lines_to_world_dma, calls Vif1_packet::add_microcode
+; on this DMAret chain. MSCALF enters init_lines. The queued packets from
+; draw_world_space_line use MSCNT to resume at execute, up to 63 segments at a time.
+;
+; At initialization VI14 holds TOP. Qwords +0..3 supply world-to-screen (VF08..11),
+; +4..7 the clip transform (VF12..15), +8..13 the six planes (VF24..29) in camera
+; order 0, 2, 3, 4, 5, 1. Subsequent TOPs alternate between qwords 0 and 512.
+; Each batch starts with a count and a GIF tag. The VU clips both endpoints,
+; interpolates their colours and projects the surviving line in place.
+;
+; .vudata +0x00000..+0x00c10  (3088 bytes)
+; EE addresses are bytes. MPG and branch addresses count instruction pairs.
+; Inside MPG, _$name is the EE label and name is the VU branch target.
+    ;@base 0x0028c580
+    .data
+
+vu1_line_renderers_begin:
+    DMAret 192
+    VIFNOP
+
+    ; .DVP.overlay..0x0.2645473539.14.0
+    MPG 0x000, *  ; 256 pairs
+
+_$init_lines:
+init_lines:
+    NOP                                       XTOP VI14
+    NOP                                       LQ.xyzw VF08, 0(VI14)
+    NOP                                       LQ.xyzw VF09, 1(VI14)
+    NOP                                       LQ.xyzw VF10, 2(VI14)
+    NOP                                       LQ.xyzw VF11, 3(VI14)
+    NOP                                       LQ.xyzw VF12, 4(VI14)
+    NOP                                       LQ.xyzw VF13, 5(VI14)
+    NOP                                       LQ.xyzw VF14, 6(VI14)
+    NOP                                       LQ.xyzw VF15, 7(VI14)
+    NOP                                       LQ.xyzw VF24, 8(VI14)
+    NOP                                       LQ.xyzw VF25, 9(VI14)
+    NOP                                       LQ.xyzw VF26, 10(VI14)
+    NOP                                       LQ.xyzw VF27, 11(VI14)
+    NOP                                       LQ.xyzw VF28, 12(VI14)
+    NOP                                       LQ.xyzw VF29, 13(VI14)
+    NOP[E]                                    NOP
+    NOP                                       NOP
+
+; finish_off_vif_packet sets TOP[0].x to the line count (VI02). At TOP+1 the
+; packed tag requests RGBAQ, XYZ2 twice per line. VI04 walks the four qwords
+; per segment, beginning at TOP+2. XGKICK later reads the same tag at TOP+1.
+_$execute:
+execute:
+    NOP                                       XTOP VI14
+    NOP                                       IADDI VI04, VI14, 2
+    NOP                                       ILW.x VI02, 0(VI14)
+    NOP[I]                                    LOI 255.0
+
+; VF01 and VF02 are the endpoints, VF16 and VF17 their colours after CLIP.
+; The low twelve clip bits contain six tests per endpoint. Reject a shared
+; outside plane, otherwise intersect only where an endpoint is outside.
+_$line_loop:
+line_loop:
+    NOP                                       LQ.xyz VF02, 3(VI04)
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       MOVE.w VF02, VF00
+    NOP                                       LQ.xyz VF01, 1(VI04)
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       MOVE.w VF01, VF00
+    NOP                                       IADDI VI02, VI02, -1
+    NOP                                       NOP
+    NOP                                       NOP
+    MULAx.xyzw ACC, VF12, VF01x               NOP
+    MADDAy.xyzw ACC, VF13, VF01y              NOP
+    MADDAz.xyzw ACC, VF14, VF01z              NOP
+    MADDw.xyzw VF16, VF15, VF01w              NOP
+    MULAx.xyzw ACC, VF12, VF02x               NOP
+    MADDAy.xyzw ACC, VF13, VF02y              NOP
+    MADDAz.xyzw ACC, VF14, VF02z              NOP
+    MADDw.xyzw VF03, VF15, VF02w              NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    CLIPw.xyz VF03, VF03w                     NOP
+    CLIPw.xyz VF16, VF16w                     NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       LQ.xyzw VF16, 0(VI04)
+    NOP                                       LQ.xyzw VF17, 2(VI04)
+    NOP                                       NOP
+    NOP                                       FCAND VI01, 0x000fff
+    NOP                                       IBEQ VI01, VI00, line_ok
+    NOP                                       NOP
+    NOP                                       FCGET VI01
+    NOP                                       IADDIU VI08, VI00, 32
+    NOP                                       IADDIU VI09, VI00, 2080
+    NOP                                       IAND VI13, VI01, VI09
+    NOP                                       NOP
+    NOP                                       IBEQ VI13, VI00, next_plane1
+    NOP                                       NOP
+    NOP                                       IBEQ VI13, VI09, kill_line
+    NOP                                       NOP
+    NOP                                       MOVE.xyzw VF31, VF24
+    NOP                                       MOVE.xyzw VF06, VF01
+    NOP                                       MOVE.xyzw VF07, VF02
+    NOP                                       BAL VI15, line_plane_intersect
+    NOP                                       NOP
+    NOP                                       BAL VI15, vert_col_plane_clip
+    NOP                                       NOP
+    MULAx.xyzw ACC, VF12, VF01x               NOP
+    MADDAy.xyzw ACC, VF13, VF01y              NOP
+    MADDAz.xyzw ACC, VF14, VF01z              NOP
+    MADDw.xyzw VF16, VF15, VF01w              NOP
+    MULAx.xyzw ACC, VF12, VF02x               NOP
+    MADDAy.xyzw ACC, VF13, VF02y              NOP
+    MADDAz.xyzw ACC, VF14, VF02z              NOP
+    MADDw.xyzw VF03, VF15, VF02w              NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    CLIPw.xyz VF03, VF03w                     NOP
+    CLIPw.xyz VF16, VF16w                     NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       LQ.xyzw VF16, 0(VI04)
+    NOP                                       LQ.xyzw VF17, 2(VI04)
+    NOP                                       NOP
+    NOP                                       FCAND VI01, 0x000fff
+    NOP                                       IBEQ VI01, VI00, line_ok
+    NOP                                       NOP
+    NOP                                       FCGET VI01
+
+_$next_plane1:
+next_plane1:
+    NOP                                       IADDIU VI08, VI00, 1
+    NOP                                       IADDIU VI09, VI00, 65
+    NOP                                       IAND VI13, VI01, VI09
+    NOP                                       NOP
+    NOP                                       IBEQ VI13, VI00, next_plane2
+    NOP                                       NOP
+    NOP                                       IBEQ VI13, VI09, kill_line
+    NOP                                       NOP
+    NOP                                       MOVE.xyzw VF31, VF25
+    NOP                                       MOVE.xyzw VF06, VF01
+    NOP                                       MOVE.xyzw VF07, VF02
+    NOP                                       BAL VI15, line_plane_intersect
+    NOP                                       NOP
+    NOP                                       BAL VI15, vert_col_plane_clip
+    NOP                                       NOP
+
+_$next_plane2:
+next_plane2:
+    NOP                                       IADDIU VI08, VI00, 2
+    NOP                                       IADDIU VI09, VI00, 130
+    NOP                                       IAND VI13, VI01, VI09
+    NOP                                       NOP
+    NOP                                       IBEQ VI13, VI00, next_plane3
+    NOP                                       NOP
+    NOP                                       IBEQ VI13, VI09, kill_line
+    NOP                                       NOP
+    NOP                                       MOVE.xyzw VF31, VF26
+    NOP                                       MOVE.xyzw VF06, VF01
+    NOP                                       MOVE.xyzw VF07, VF02
+    NOP                                       BAL VI15, line_plane_intersect
+    NOP                                       NOP
+    NOP                                       BAL VI15, vert_col_plane_clip
+    NOP                                       NOP
+
+_$next_plane3:
+next_plane3:
+    NOP                                       IADDIU VI08, VI00, 8
+    NOP                                       IADDIU VI09, VI00, 520
+    NOP                                       IAND VI13, VI01, VI09
+    NOP                                       NOP
+    NOP                                       IBEQ VI13, VI00, next_plane4
+    NOP                                       NOP
+    NOP                                       IBEQ VI13, VI09, kill_line
+    NOP                                       NOP
+    NOP                                       MOVE.xyzw VF31, VF27
+    NOP                                       MOVE.xyzw VF06, VF01
+    NOP                                       MOVE.xyzw VF07, VF02
+    NOP                                       BAL VI15, line_plane_intersect
+    NOP                                       NOP
+    NOP                                       BAL VI15, vert_col_plane_clip
+    NOP                                       NOP
+
+_$next_plane4:
+next_plane4:
+    NOP                                       IADDIU VI08, VI00, 4
+    NOP                                       IADDIU VI09, VI00, 260
+    NOP                                       IAND VI13, VI01, VI09
+    NOP                                       NOP
+    NOP                                       IBEQ VI13, VI00, next_plane5
+    NOP                                       NOP
+    NOP                                       IBEQ VI13, VI09, kill_line
+    NOP                                       NOP
+    NOP                                       MOVE.xyzw VF31, VF28
+    NOP                                       MOVE.xyzw VF06, VF01
+    NOP                                       MOVE.xyzw VF07, VF02
+    NOP                                       BAL VI15, line_plane_intersect
+    NOP                                       NOP
+    NOP                                       BAL VI15, vert_col_plane_clip
+    NOP                                       NOP
+
+_$next_plane5:
+next_plane5:
+    NOP                                       IADDIU VI08, VI00, 16
+    NOP                                       IADDIU VI09, VI00, 1040
+    NOP                                       IAND VI13, VI01, VI09
+    NOP                                       NOP
+    NOP                                       IBEQ VI13, VI00, next_plane6
+    NOP                                       NOP
+    NOP                                       IBEQ VI13, VI09, kill_line
+    NOP                                       NOP
+    NOP                                       MOVE.xyzw VF31, VF29
+    NOP                                       MOVE.xyzw VF06, VF01
+    NOP                                       MOVE.xyzw VF07, VF02
+    NOP                                       BAL VI15, line_plane_intersect
+    NOP                                       NOP
+    NOP                                       BAL VI15, vert_col_plane_clip
+    NOP                                       NOP
+
+_$next_plane6:
+next_plane6:
+    NOP                                       NOP
+    NOP                                       B line_ok
+    NOP                                       NOP
+
+; Set the ADC bit in both XYZ2 slots so the packet length stays unchanged.
+_$kill_line:
+kill_line:
+    NOP                                       IADDIU VI10, VI00, 32767
+    NOP                                       IADDIU VI10, VI10, 1
+    NOP                                       MFIR.w VF01, VI10
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       SQ.xyzw VF01, 1(VI04)
+    NOP                                       SQ.xyzw VF01, 3(VI04)
+    NOP                                       B next_line
+    NOP                                       NOP
+
+; Divide by each projected W. FTOI4 makes fixed-point positions and FTOI0
+; converts the floating-point colour channels written by DebugDraw.cpp.
+_$line_ok:
+line_ok:
+    MULAx.xyzw ACC, VF08, VF01x               NOP
+    MADDAy.xyzw ACC, VF09, VF01y              NOP
+    MADDAz.xyzw ACC, VF10, VF01z              NOP
+    MADDw.xyzw VF03, VF11, VF01w              NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       DIV Q, VF00w, VF03w
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MULq.xyzw VF03, VF03, Q                   NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    FTOI4.xyzw VF03, VF03                     NOP
+    FTOI0.xyzw VF16, VF16                     NOP
+    FTOI0.xyzw VF17, VF17                     NOP
+    MULAx.xyzw ACC, VF08, VF02x               NOP
+    MADDAy.xyzw ACC, VF09, VF02y              NOP
+    MADDAz.xyzw ACC, VF10, VF02z              NOP
+    MADDw.xyzw VF04, VF11, VF02w              NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       DIV Q, VF00w, VF04w
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MULq.xyzw VF04, VF04, Q                   NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    FTOI4.xyzw VF04, VF04                     NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       SQ.xyzw VF03, 1(VI04)
+    NOP                                       SQ.xyzw VF04, 3(VI04)
+    NOP                                       SQ.xyzw VF16, 0(VI04)
+    NOP                                       SQ.xyzw VF17, 2(VI04)
+
+_$next_line:
+next_line:
+    NOP                                       IADDI VI04, VI04, 4
+    NOP                                       IBNE VI02, VI00, line_loop
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       IADDI VI14, VI14, 1
+    NOP                                       XGKICK VI14
+    NOP[E]                                    NOP
+    NOP                                       NOP
+    NOP                                       B execute
+    NOP                                       NOP
+
+; Use the intersection fraction in Q to interpolate RGB on the clipped end.
+_$vert_col_plane_clip:
+vert_col_plane_clip:
+    NOP                                       NOP
+    NOP                                       IBEQ VI10, VI00, vc_end
+    NOP                                       NOP
+    NOP                                       IADDI VI10, VI10, 1
+    NOP                                       NOP
+    NOP                                       IBEQ VI10, VI00, kill_line
+    NOP                                       IAND VI13, VI01, VI08
+    NOP                                       NOP
+    NOP                                       IBEQ VI13, VI00, vc_not
+    NOP                                       NOP
+    NOP                                       MOVE.xyzw VF01, VF06
+    NOP                                       MOVE.xyzw VF06, VF16
+    NOP                                       MOVE.xyzw VF07, VF17
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MULq.xyz VF07, VF07, Q                    NOP
+    SUBq.w VF23, VF00, Q                      NOP
+    .EndMPG
+    VIFNOP
+
+    ; .DVP.overlay..0x800.2645473539.550.1
+    MPG 0x100, 127
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MULw.xyz VF06, VF06, VF23w                NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF06, VF06, VF07                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MINIi.xyzw VF16, VF06, I                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MAXx.xyzw VF16, VF16, VF00x               NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       JR VI15
+    NOP                                       NOP
+
+_$vc_not:
+vc_not:
+    NOP                                       MOVE.xyzw VF02, VF06
+    NOP                                       MOVE.xyzw VF06, VF16
+    NOP                                       MOVE.xyzw VF07, VF17
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MULq.xyz VF07, VF07, Q                    NOP
+    SUBq.w VF23, VF00, Q                      NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MULw.xyz VF06, VF06, VF23w                NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF06, VF06, VF07                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MINIi.xyzw VF17, VF06, I                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MAXx.xyzw VF17, VF17, VF00x               NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+
+_$vc_end:
+vc_end:
+    NOP                                       JR VI15
+    NOP                                       NOP
+
+; VF31 holds the current plane. Compute signed distances for VF06 and VF07.
+_$line_plane_intersect:
+line_plane_intersect:
+    NOP                                       NOP
+    MUL.xyz VF21, VF31, VF06                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADDx.y VF21, VF21, VF21x                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADDz.y VF21, VF21, VF21z                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADDw.y VF21, VF21, VF31w                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       IADDIU VI11, VI00, 64
+    NOP                                       FMEQ VI11, VI11
+    NOP                                       NOP
+    MUL.xyz VF22, VF31, VF07                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADDx.y VF22, VF22, VF22x                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADDz.y VF22, VF22, VF22z                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADDw.y VF22, VF22, VF31w                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       IADDIU VI10, VI00, 64
+    NOP                                       NOP
+    NOP                                       FMEQ VI10, VI10
+    NOP                                       IBEQ VI10, VI11, same_sign
+    NOP                                       NOP
+    NOP                                       IADDIU VI10, VI00, 1
+    SUB.y VF23, VF21, VF22                    NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       DIV Q, VF21y, VF23y
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+
+_$line_plane_intersect2:
+line_plane_intersect2:
+    MULq.xyz VF07, VF07, Q                    NOP
+    SUBq.w VF23, VF00, Q                      NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MULw.xyz VF06, VF06, VF23w                NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xyz VF06, VF06, VF07                  NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       JR VI15
+    NOP                                       NOP
+
+_$same_sign:
+same_sign:
+    NOP                                       IADD VI10, VI10, VI11
+    NOP                                       NOP
+    NOP                                       IBEQ VI11, VI00, both_out
+    NOP                                       IADD VI10, VI00, VI00
+    NOP                                       JR VI15
+    NOP                                       NOP
+
+_$both_out:
+both_out:
+    NOP                                       IADDI VI10, VI00, -1
+    NOP                                       JR VI15
+    NOP                                       NOP
+    .space 8  ; Zero pair (ADDx and LQ, both masks empty)
+    .EndMPG
+    .EndDmaData

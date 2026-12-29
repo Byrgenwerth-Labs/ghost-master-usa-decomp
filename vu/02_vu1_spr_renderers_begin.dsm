@@ -1,0 +1,293 @@
+; Ghost Master | VU1 sprite batches
+; RenderMgr::build_sprite_dma in RenderMgr.cpp calls Vif1_packet::add_microcode
+; unless debug_sprite_microcode is set. MSCALF runs sprites_init. MSCAL then
+; selects the normal, rotated or screen-space entry from the render parameters.
+; The initial UNPACK supplies world-to-screen in qwords 0..3, quad_sts in 4..7,
+; the clip matrix in 8..11 and billboard axes in 12..15.
+;
+; TOP is 0 or 512. The batch starts with the sprite count (VI02) and a copy of
+; sprite_gif_tags with NLOOP set by the CPU. VI04 reads records at TOP+2.
+; VI05 writes the tag and packed vertices at TOP+256, then resets to that
+; address for XGKICK. VI13 holds the ADC mask 0x8000 for rejected sprites.
+;
+; .vudata +0x038e0..+0x04000  (1824 bytes)
+; EE addresses are bytes. MPG and branch addresses count instruction pairs.
+; Inside MPG, _$name is the EE label and name is the VU branch target.
+    .data
+
+vu1_spr_renderers_begin:
+    DMAret 113
+    VIFNOP
+
+    ; .DVP.overlay..0x0.1323497731.18.0
+    MPG 0x000, 226
+
+_$sprites_init:
+sprites_init:
+    NOP                                       NOP
+    NOP                                       LQ.xyzw VF04, 0(VI00)
+    NOP                                       LQ.xyzw VF05, 1(VI00)
+    NOP                                       LQ.xyzw VF06, 2(VI00)
+    NOP                                       LQ.xyzw VF07, 3(VI00)
+    NOP                                       LQ.xyzw VF16, 4(VI00)
+    NOP                                       LQ.xyzw VF17, 5(VI00)
+    NOP                                       LQ.xyzw VF18, 6(VI00)
+    NOP                                       LQ.xyzw VF19, 7(VI00)
+    NOP                                       LQ.xyzw VF12, 8(VI00)
+    NOP                                       LQ.xyzw VF13, 9(VI00)
+    NOP                                       LQ.xyzw VF14, 10(VI00)
+    NOP                                       LQ.xyzw VF15, 11(VI00)
+    NOP                                       LQ.xyzw VF27, 12(VI00)
+    NOP                                       LQ.xyzw VF28, 13(VI00)
+    NOP                                       LQ.xyzw VF29, 14(VI00)
+    NOP                                       LQ.xyzw VF30, 15(VI00)
+    NOP                                       LQ.xyzw VF08, 12(VI00)
+    NOP                                       LQ.xyzw VF09, 13(VI00)
+    NOP                                       IADDIU VI13, VI00, 32767
+    NOP                                       IADDIU VI13, VI13, 1
+    NOP[E]                                    NOP
+    NOP                                       NOP
+
+; Mode 1. Three qwords per sprite give position, half extents and RGBA.
+; VF08 and VF09 hold the billboard axes. The two projected corners share
+; one colour. A tag and 51 sets of five registers occupy 256 qwords.
+_$sprites_normal:
+sprites_normal:
+    NOP                                       XTOP VI01
+    NOP                                       ILW.x VI02, 0(VI01)
+    NOP                                       IADDIU VI04, VI01, 2
+    NOP                                       IADDIU VI05, VI01, 256
+    NOP                                       LQ.xyzw VF03, 1(VI01)
+    NOP                                       NOP
+    NOP                                       LQ.xy VF10, 1(VI04)
+    NOP                                       LQ.xyz VF01, 0(VI04)
+    NOP                                       SQI.xyzw VF03, (VI05++)
+    NOP                                       NOP
+    NOP                                       MOVE.w VF01, VF00
+
+_$norm_spr_loop:
+norm_spr_loop:
+    MULAx.xyzw ACC, VF12, VF01x               NOP
+    MADDAy.xyzw ACC, VF13, VF01y              MFIR.w VF22, VI00
+    MADDAz.xyzw ACC, VF14, VF01z              MFIR.w VF23, VI00
+    MADDw.xyzw VF02, VF15, VF00w              NOP
+    ADD.xyzw VF21, VF00, VF10                 NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    CLIPw.xyz VF02, VF02w                     NOP
+    MULAx.xyzw ACC, VF08, VF21x               NOP
+    MADDAy.xyzw ACC, VF09, VF21y              SQI.xyzw VF16, (VI05++)
+    MADDw.xyzw VF21, VF01, VF00w              NOP
+    NOP                                       FCAND VI01, 0x00003f
+    NOP                                       IBEQ VI01, VI00, spr_ok1
+    NOP                                       NOP
+    NOP                                       MFIR.w VF22, VI13
+    NOP                                       MFIR.w VF23, VI13
+    NOP                                       B next_sprite
+    NOP                                       IADDIU VI05, VI05, 1
+
+_$spr_ok1:
+spr_ok1:
+    MULAx.xyzw ACC, VF04, VF01x               NOP
+    MADDAy.xyzw ACC, VF05, VF01y              NOP
+    MADDAz.xyzw ACC, VF06, VF01z              NOP
+    MADDw.xyzw VF02, VF07, VF00w              NOP
+    MULAx.xyzw ACC, VF04, VF21x               NOP
+    MADDAy.xyzw ACC, VF05, VF21y              NOP
+    MADDAz.xyzw ACC, VF06, VF21z              NOP
+    MADDw.xyzw VF03, VF07, VF00w              DIV Q, VF00w, VF02w
+    NOP                                       NOP
+    NOP                                       LQ.xyzw VF11, 2(VI04)
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       SQI.xyzw VF11, (VI05++)
+    MULq.xyzw VF02, VF02, Q                   NOP
+    MULq.xyzw VF21, VF03, Q                   NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       MOVE.zw VF20, VF02
+    SUB.xy VF20, VF02, VF21                   MOVE.zw VF21, VF02
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    ADD.xy VF20, VF20, VF02                   NOP
+
+_$next_sprite:
+next_sprite:
+    FTOI4.xyz VF23, VF21                      IADDIU VI04, VI04, 3
+    NOP                                       ISUBIU VI02, VI02, 1
+    NOP                                       NOP
+    FTOI4.xyz VF22, VF20                      NOP
+    NOP                                       LQ.xy VF10, 1(VI04)
+    NOP                                       LQ.xyz VF01, 0(VI04)
+    NOP                                       NOP
+    NOP                                       SQI.xyzw VF22, (VI05++)
+    NOP                                       SQI.xyzw VF19, (VI05++)
+    NOP                                       IBNE VI02, VI00, norm_spr_loop
+    NOP                                       SQI.xyzw VF23, (VI05++)
+    NOP                                       XTOP VI01
+    NOP                                       IADDIU VI05, VI01, 256
+    NOP                                       XGKICK VI05
+    NOP[E]                                    NOP
+    NOP                                       NOP
+
+; Mode 2. Read position with scale in W, colour and a four-qword matrix.
+; VF22..25 hold the corners. Two triangles use six ST/XYZ2 pairs and one
+; colour per sprite, so the CPU limits these batches to 19.
+_$sprites_rotate:
+sprites_rotate:
+    NOP                                       XTOP VI01
+    NOP                                       ILW.x VI02, 0(VI01)
+    NOP                                       IADDIU VI04, VI01, 2
+    NOP                                       IADDIU VI05, VI01, 256
+    NOP                                       LQ.xyzw VF03, 1(VI01)
+    SUB.xyz VF10, VF00, VF00                  NOP
+    NOP                                       LQ.w VF10, 0(VI04)
+    NOP                                       LQ.xyz VF01, 0(VI04)
+    NOP                                       SQI.xyzw VF03, (VI05++)
+
+_$rot_spr_loop:
+rot_spr_loop:
+    MULAx.xyzw ACC, VF12, VF01x               MFIR.w VF22, VI00
+    MADDAy.xyzw ACC, VF13, VF01y              MFIR.w VF23, VI00
+    MADDAz.xyzw ACC, VF14, VF01z              MFIR.w VF24, VI00
+    MADDw.xyzw VF02, VF15, VF00w              MFIR.w VF25, VI00
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    CLIPw.xyz VF02, VF02w                     NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       FCAND VI01, 0x00003f
+    NOP                                       IBEQ VI01, VI00, spr_ok2
+    NOP                                       NOP
+    NOP                                       MFIR.w VF22, VI13
+    NOP                                       MFIR.w VF23, VI13
+    NOP                                       MFIR.w VF24, VI13
+    NOP                                       MFIR.w VF25, VI13
+
+_$spr_ok2:
+spr_ok2:
+    NOP                                       LQ.xyzw VF27, 2(VI04)
+    NOP                                       LQ.xyzw VF28, 3(VI04)
+    NOP                                       LQ.xyzw VF29, 4(VI04)
+    NOP                                       LQ.xyzw VF30, 5(VI04)
+    MULAx.xyzw ACC, VF04, VF01x               MR32.xyzw VF10, VF10
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MADDAy.xyzw ACC, VF05, VF01y              MR32.xyzw VF10, VF10
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MADDAz.xyzw ACC, VF06, VF01z              MOVE.xyzw VF11, VF10
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MADDw.xyzw VF02, VF07, VF00w              MR32.xyzw VF10, VF10
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       DIV Q, VF00w, VF02w
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    MULq.xyzw VF02, VF02, Q                   SQI.xyzw VF16, (VI05++)
+    MULq.xyzw VF20, VF10, Q                   NOP
+    MULq.xyzw VF21, VF11, Q                   LQ.xyzw VF03, 1(VI04)
+    NOP                                       NOP
+    NOP                                       NOP
+    MULAx.xyzw ACC, VF27, VF20x               NOP
+    MADDAy.xyzw ACC, VF28, VF20y              NOP
+    MADDz.xyzw VF20, VF29, VF20z              NOP
+    MULAx.xyzw ACC, VF27, VF21x               NOP
+    MADDAy.xyzw ACC, VF28, VF21y              NOP
+    MADDz.xyzw VF21, VF29, VF21z              NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    SUB.xyz VF22, VF02, VF20                  SQI.xyzw VF03, (VI05++)
+    ADD.xyz VF23, VF02, VF20                  NOP
+    SUB.xyz VF24, VF02, VF20                  NOP
+    ADD.xyz VF25, VF02, VF20                  IADDIU VI04, VI04, 6
+    SUB.xyz VF22, VF22, VF21                  NOP
+    SUB.xyz VF23, VF23, VF21                  NOP
+    ADD.xyz VF24, VF24, VF21                  NOP
+    ADD.xyz VF25, VF25, VF21                  NOP
+    FTOI4.xyz VF22, VF22                      ISUBIU VI02, VI02, 1
+    FTOI4.xyz VF23, VF23                      NOP
+    FTOI4.xyz VF24, VF24                      NOP
+    NOP                                       NOP
+    FTOI4.xyz VF25, VF25                      SQI.xyzw VF22, (VI05++)
+    NOP                                       SQI.xyzw VF17, (VI05++)
+    NOP                                       SQI.xyzw VF23, (VI05++)
+    NOP                                       SQI.xyzw VF18, (VI05++)
+    NOP                                       SQI.xyzw VF24, (VI05++)
+    NOP                                       SQI.xyzw VF18, (VI05++)
+    NOP                                       SQI.xyzw VF24, (VI05++)
+    NOP                                       SQI.xyzw VF17, (VI05++)
+    NOP                                       SQI.xyzw VF23, (VI05++)
+    SUB.xyzw VF10, VF00, VF00                 SQI.xyzw VF19, (VI05++)
+    NOP                                       LQ.w VF10, 0(VI04)
+    NOP                                       LQ.xyz VF01, 0(VI04)
+    NOP                                       IBNE VI02, VI00, rot_spr_loop
+    NOP                                       SQI.xyzw VF25, (VI05++)
+    NOP                                       XTOP VI01
+    NOP                                       IADDIU VI05, VI01, 256
+    NOP                                       XGKICK VI05
+    NOP[E]                                    NOP
+    NOP                                       NOP
+
+; Mode 5. Use screen coordinates directly. The loop reads position,
+; colour and half extents at offsets 0, 1 and 2 and advances by three.
+_$sprites_normal_2d:
+sprites_normal_2d:
+    NOP                                       XTOP VI01
+    NOP                                       ILW.x VI02, 0(VI01)
+    NOP                                       IADDIU VI04, VI01, 2
+    NOP                                       IADDIU VI05, VI01, 256
+    NOP                                       LQ.xyzw VF03, 1(VI01)
+    NOP                                       NOP
+    NOP                                       LQ.xyz VF01, 0(VI04)
+    NOP                                       MOVE.w VF01, VF00
+    NOP                                       SQI.xyzw VF03, (VI05++)
+    NOP                                       NOP
+    NOP                                       NOP
+
+_$norm_spr_loop_2d:
+norm_spr_loop_2d:
+    NOP                                       LQ.xyzw VF31, 2(VI04)
+    NOP                                       SQI.xyzw VF16, (VI05++)
+    NOP                                       NOP
+    NOP                                       LQ.xyzw VF03, 1(VI04)
+    SUB.xy VF22, VF01, VF31                   ISUBIU VI02, VI02, 1
+    ADD.xy VF25, VF01, VF31                   NOP
+    NOP                                       NOP
+    NOP                                       SQI.xyzw VF03, (VI05++)
+    FTOI4.xyzw VF22, VF22                     NOP
+    FTOI4.xyzw VF25, VF25                     IADDIU VI04, VI04, 3
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       NOP
+    NOP                                       SQI.xyzw VF22, (VI05++)
+    NOP                                       SQI.xyzw VF19, (VI05++)
+    NOP                                       LQ.xyz VF01, 0(VI04)
+    NOP                                       IBNE VI02, VI00, norm_spr_loop_2d
+    NOP                                       SQI.xyzw VF25, (VI05++)
+    NOP                                       XTOP VI01
+    NOP                                       IADDIU VI05, VI01, 256
+    NOP[E]                                    XGKICK VI05
+    NOP                                       NOP
+
+; Mode 6 has a CPU dispatch entry but ends here without emitting a packet.
+_$sprites_rotate_2d:
+sprites_rotate_2d:
+    NOP[E]                                    NOP
+    NOP                                       NOP
+    .EndMPG
+    .EndDmaData
