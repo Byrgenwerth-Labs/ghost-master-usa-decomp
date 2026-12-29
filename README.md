@@ -110,7 +110,7 @@ In a few places the original only shows that something stood there, not what: a 
 
 <!-- status:figures -->4,347 of 4,355 functions matched (99.82%), 1,196,928 of 1,209,452 bytes (98.96%).
 
-<!-- linked:figures -->Linked: 58 of 211 files, 133,948 of 1,209,452 bytes (11.08%), come out of the linker as they are in the original, with their constants and variables. [`config/linked.csv`](config/linked.csv) says why the others don't yet: a function is open, or variables stand in another order. `python tools/link.py --write` repeats it, after `tools/compare.py`. What this project doesn't have is known to the linker only by its address.
+<!-- linked:figures -->Linked: 60 of 211 files, 141,904 of 1,209,452 bytes (11.73%), come out of the linker as they are in the original, with their constants and variables. [`config/linked.csv`](config/linked.csv) says why the others don't yet: a function is open, or variables stand in another order. `python tools/link.py --write` repeats it, after `tools/compare.py`. What this project doesn't have is known to the linker only by its address.
 
 </details>
 <details>
