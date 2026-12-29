@@ -1,0 +1,212 @@
+file,bytes,linked,why
+GhostMaster/Game/CamdoFuncs.cpp,24812,no,.text: 56 of 6358 words differ
+GhostMaster/Game/Game.cpp,4160,no,.text: 9 of 1110 words differ
+GhostMaster/Game/LevelInit.cpp,82688,no,.text: 167 of 21124 words differ
+GhostMaster/Game/LevelSelect.cpp,11592,no,.rodata: 8 of 176 words differ; .text: overlaps another file
+GhostMaster/Game/Objective/ABarracksTooFar.cpp,6544,no,.rodata: 3 of 116 words differ; .text: 154 of 1742 words differ
+GhostMaster/Game/Objective/Asylum.cpp,360,no,.rodata: 2 of 30 words differ; .text: 3 of 148 words differ
+GhostMaster/Game/Objective/CalamityvilleHorror.cpp,10512,no,.rodata: 2 of 300 words differ; .sdata: 15 of 24 words differ; .text: 81 of 2694 words differ
+GhostMaster/Game/Objective/FratHouse.cpp,6756,no,.rodata: 2 of 140 words differ; .text: 3 of 1750 words differ
+GhostMaster/Game/Objective/FreeWillyAndBilly.cpp,22868,no,.rodata: 6 of 332 words differ; .text: 399 of 5990 words differ
+GhostMaster/Game/Objective/GhostBreakers.cpp,7972,no,.rodata: 2 of 128 words differ; .text: 43 of 2078 words differ
+GhostMaster/Game/Objective/Haunting101.cpp,6060,no,.rodata: 2 of 92 words differ; .text: 7 of 1578 words differ
+GhostMaster/Game/Objective/MasterClass.cpp,7504,no,.rodata: 2 of 284 words differ; .text: 4 of 1942 words differ
+GhostMaster/Game/Objective/NursesOnCall.cpp,12748,no,.rodata: 3 of 216 words differ; .text: 154 of 3426 words differ
+GhostMaster/Game/Objective/Objective.cpp,17712,no,.rodata: 4 of 252 words differ; .text: 610 of 4678 words differ
+GhostMaster/Game/Objective/Summoners.cpp,7596,no,.rodata: 3 of 100 words differ; .text: 166 of 2136 words differ
+GhostMaster/Game/Objective/Tutorial.cpp,5248,no,.rodata: 2 of 292 words differ; .text: 3 of 1378 words differ
+GhostMaster/Game/Objective/circumstantial_evidence.cpp,11876,no,.rodata: 3 of 296 words differ; .text: 123 of 3220 words differ
+GhostMaster/Game/Panel.cpp,46928,no,1 functions are not in its object
+GhostMaster/Game/Scenes.cpp,22448,no,1 functions are not in its object
+GhostMaster/Game/actor.cpp,37256,no,.rodata: 1 of 260 words differ; .sdata: 15 of 88 words differ; .text: 2388 of 10834 words differ
+GhostMaster/Game/enemy.cpp,1192,no,.text: 6 of 418 words differ
+GhostMaster/Game/hero.cpp,660,no,.text: 4 of 284 words differ
+GhostMaster/Game/npc.cpp,1288,no,.text: 12 of 442 words differ
+GhostMaster/Game/prop.cpp,3260,no,.text: 6 of 938 words differ
+GhostMaster/PS2/T_Debug/DebugDraw.cpp,23372,no,.data: 18 of 28 words differ; .sbss: overlaps another file; .text: 63 of 5938 words differ
+GhostMaster/PS2/T_Debug/DebugInfo.cpp,8164,no,.text: 3 of 2106 words differ
+GhostMaster/PS2/T_Debug/Logfile.cpp,552,yes,
+GhostMaster/PS2/T_Debug/Profile.cpp,4284,no,.sdata: 1 of 4 words differ; .text: 8 of 1078 words differ
+GhostMaster/PS2/T_Engine/Texture.cpp,6784,yes,
+GhostMaster/PS2/T_Engine/sh_malloc.cpp,2344,yes,
+GhostMaster/PS2/T_Managers/Controller/ps2controls.cpp,544,no,.sbss: overlaps another file; .text: 1 of 136 words differ
+GhostMaster/PS2/T_Managers/Controller/ps2pad.cpp,2220,yes,
+GhostMaster/PS2/T_Managers/DisplayMgr.cpp,2764,yes,
+GhostMaster/PS2/T_Managers/FileMgr.cpp,5104,no,.sbss: overlaps another file; .text: 2 of 1290 words differ
+GhostMaster/PS2/T_Managers/Fog.cpp,1900,yes,
+GhostMaster/PS2/T_Managers/InputMgr.cpp,4748,no,.text: 1 of 1218 words differ
+GhostMaster/PS2/T_Managers/MemCard.cpp,6964,no,1 functions are not in its object
+GhostMaster/PS2/T_Managers/RenderMgr.cpp,11336,no,.data: 6 of 200 words differ; .rodata: 1 of 128 words differ; .text: 55 of 2926 words differ
+GhostMaster/PS2/T_Managers/SoundMgr.cpp,4392,no,.text: 1 of 1168 words differ
+GhostMaster/PS2/T_Managers/TextureMgr.cpp,6800,no,.bss: overlaps another file
+GhostMaster/PS2/T_Managers/framebuf.cpp,2028,yes,
+GhostMaster/PS2/T_Managers/sound.cpp,26108,no,.sbss: overlaps another file; .sdata: 14 of 66 words differ; .text: 322 of 6706 words differ
+GhostMaster/PS2/T_Managers/tim2.cpp,7652,yes,
+GhostMaster/PS2/T_Managers/vif1.cpp,3964,yes,
+GhostMaster/PS2/T_Misc/App.cpp,1400,yes,
+GhostMaster/PS2/T_Misc/LoadIcon.cpp,1472,no,1 functions are not in its object
+GhostMaster/PS2/T_Misc/Replacement.cpp,1116,yes,
+GhostMaster/PS2/T_Misc/System.cpp,244,yes,
+GhostMaster/PS2/T_Movies/VideoPlayer.cpp,740,yes,
+GhostMaster/PS2/T_Movies/audiodec.cpp,2268,yes,
+GhostMaster/PS2/T_Movies/ldimage.cpp,1172,yes,
+GhostMaster/PS2/T_Movies/playpss.cpp,2656,no,.text: 4 of 670 words differ
+GhostMaster/PS2/T_Movies/strfile.cpp,972,yes,
+GhostMaster/PS2/T_Objects/Body.cpp,10640,no,.rodata: 3 of 68 words differ; .text: 110 of 2752 words differ
+GhostMaster/PS2/T_Objects/Shadow.cpp,9224,no,.data: 6 of 12 words differ; .text: 4 of 2374 words differ
+GhostMaster/PS2/T_System/AppTimer.cpp,512,yes,
+GhostMaster/Shared/AI/AIDarkling.cpp,976,no,.text: 1 of 310 words differ
+GhostMaster/Shared/AI/AIDefs.cpp,524,no,.rodata: 38 of 160 words differ; .text: overlaps another file
+GhostMaster/Shared/AI/AIGeneralStates.cpp,1276,no,.rodata: 3 of 112 words differ; .text: 112 of 382 words differ
+GhostMaster/Shared/AI/AIGhost.cpp,3892,no,.text: 8 of 1038 words differ
+GhostMaster/Shared/AI/AIGroupObject.cpp,1836,no,.text: 1 of 524 words differ
+GhostMaster/Shared/AI/AIHuman.cpp,35084,no,.text: 160 of 9470 words differ
+GhostMaster/Shared/AI/AIStayKold.cpp,1112,no,.text: 1 of 342 words differ
+GhostMaster/Shared/AI/BaseAI.cpp,21332,no,.text: 142 of 6542 words differ
+GhostMaster/Shared/Debug/tga.cpp,2744,yes,
+GhostMaster/Shared/Engine/BaseWorld.cpp,1916,no,.sdata: 5 of 10 words differ; .text: 22 of 546 words differ
+GhostMaster/Shared/Engine/Findpath.cpp,72644,no,.text: 407 of 18658 words differ
+GhostMaster/Shared/Engine/Font.cpp,4740,yes,
+GhostMaster/Shared/Engine/Frustum.cpp,4072,no,.text: 1 of 1078 words differ
+GhostMaster/Shared/Engine/GameEntityData.cpp,436,yes,
+GhostMaster/Shared/Engine/LevelData.cpp,16288,no,.text: 4 of 4200 words differ
+GhostMaster/Shared/Engine/MgcMath.cpp,1392,yes,
+GhostMaster/Shared/Engine/MgcVector3.cpp,2804,yes,
+GhostMaster/Shared/Engine/MiniFindpath.cpp,2016,no,.text: 5 of 566 words differ
+GhostMaster/Shared/Engine/Parse.cpp,3584,yes,
+GhostMaster/Shared/Engine/PreProc.cpp,912,yes,
+GhostMaster/Shared/Engine/SceneGraph.cpp,12364,no,1 functions are not in its object
+GhostMaster/Shared/Engine/SplineList.cpp,4960,yes,
+GhostMaster/Shared/Engine/WorldPortal.cpp,4720,no,.text: 6 of 1262 words differ
+GhostMaster/Shared/Engine/hash.cpp,136,yes,
+GhostMaster/Shared/Engine/obbtri.cpp,11780,yes,
+GhostMaster/Shared/Engine/psys_load.cpp,7840,no,.text: 10 of 2242 words differ
+GhostMaster/Shared/Engine/shader.cpp,8908,yes,
+GhostMaster/Shared/Engine/waveform.cpp,2140,yes,
+GhostMaster/Shared/Managers/BaseDisplayMgr.cpp,116,yes,
+GhostMaster/Shared/Managers/BaseFileMgr.cpp,1072,yes,
+GhostMaster/Shared/Managers/BaseInputMgr.cpp,1812,yes,
+GhostMaster/Shared/Managers/BaseRenderMgr.cpp,6252,no,.text: overlaps another file
+GhostMaster/Shared/Managers/BaseSoundMgr.cpp,1584,no,.text: 1 of 460 words differ
+GhostMaster/Shared/Managers/BaseTextureMgr.cpp,4124,yes,
+GhostMaster/Shared/Managers/CameraMgr.cpp,4008,no,.text: 19 of 1070 words differ
+GhostMaster/Shared/Managers/CheatMgr.cpp,2928,no,.text: 6 of 800 words differ
+GhostMaster/Shared/Managers/MemCardInterface.cpp,6980,no,1 functions are not in its object
+GhostMaster/Shared/Managers/NobFile.cpp,1124,yes,
+GhostMaster/Shared/Managers/NoiseMgr.cpp,3672,no,.bss: overlaps another file; .sdata: overlaps another file; .text: 6 of 922 words differ
+GhostMaster/Shared/Managers/ObjectMgr.cpp,4300,no,.text: 1 of 1094 words differ
+GhostMaster/Shared/Managers/ResourceMgr.cpp,2900,yes,
+GhostMaster/Shared/Managers/ScriptMgr.cpp,3700,yes,
+GhostMaster/Shared/Managers/fncurve.cpp,136,yes,
+GhostMaster/Shared/Managers/sprite.cpp,184,yes,
+GhostMaster/Shared/Managers/vrview.cpp,1428,no,.text: 1 of 360 words differ
+GhostMaster/Shared/Misc/BaseApp.cpp,1348,no,.text: 4 of 406 words differ
+GhostMaster/Shared/Misc/ParseDma.cpp,1496,no,3 functions are not in its object
+GhostMaster/Shared/Misc/Text.cpp,1824,yes,
+GhostMaster/Shared/Objects/Axe.cpp,596,no,.text: 2 of 210 words differ
+GhostMaster/Shared/Objects/BaseBody.cpp,18640,no,1 functions are not in its object
+GhostMaster/Shared/Objects/BaseCamera.cpp,1860,no,.rodata: 1 of 42 words differ; .text: 43 of 548 words differ
+GhostMaster/Shared/Objects/BaseShadow.cpp,12,yes,
+GhostMaster/Shared/Objects/BodyAnim.cpp,7664,no,.text: 1 of 1946 words differ
+GhostMaster/Shared/Objects/CutsceneCamera.cpp,4524,no,.rodata: 1 of 40 words differ; .text: 37 of 1200 words differ
+GhostMaster/Shared/Objects/FlyByCamera.cpp,4664,no,.text: 5 of 1238 words differ
+GhostMaster/Shared/Objects/FlyCam.cpp,2040,no,.rodata: 1 of 36 words differ; .text: 40 of 590 words differ
+GhostMaster/Shared/Objects/FollowCam.cpp,4584,no,.text: 2 of 1210 words differ
+GhostMaster/Shared/Objects/FrontEndObject.cpp,11768,no,.rodata: 9 of 308 words differ; .text: 154 of 3022 words differ
+GhostMaster/Shared/Objects/GFXSystem.cpp,5392,no,1 functions are not in its object
+GhostMaster/Shared/Objects/Generator.cpp,1728,no,.text: 15 of 438 words differ
+GhostMaster/Shared/Objects/GeomObj.cpp,2556,no,.rodata: 1 of 68 words differ; .text: 40 of 724 words differ
+GhostMaster/Shared/Objects/GhostCursor.cpp,1088,no,.text: 3 of 330 words differ
+GhostMaster/Shared/Objects/Hand.cpp,3600,no,.text: 2 of 924 words differ
+GhostMaster/Shared/Objects/HandHeldCam.cpp,816,no,.rodata: 1 of 38 words differ; .text: 39 of 226 words differ
+GhostMaster/Shared/Objects/Light.cpp,3068,no,.text: 1 of 776 words differ
+GhostMaster/Shared/Objects/LightRay.cpp,5540,no,1 functions are not in its object
+GhostMaster/Shared/Objects/LoadingScreenObject.cpp,1128,no,.rodata: 9 of 196 words differ; .text: 37 of 354 words differ
+GhostMaster/Shared/Objects/Object_Highlight.cpp,1396,no,.text: 1 of 410 words differ
+GhostMaster/Shared/Objects/OrbitCam.cpp,932,no,.text: 1 of 234 words differ
+GhostMaster/Shared/Objects/ParticleGenerate.cpp,2192,yes,
+GhostMaster/Shared/Objects/ParticleSystem.cpp,13252,no,.rodata: 1 of 104 words differ; .text: 296 of 3414 words differ
+GhostMaster/Shared/Objects/PauseMenuObject.cpp,6920,no,.rodata: 9 of 268 words differ; .text: 130 of 1834 words differ
+GhostMaster/Shared/Objects/Powers/ADoorAjar.cpp,1828,no,.text: 2 of 518 words differ
+GhostMaster/Shared/Objects/Powers/Apparition.cpp,1068,no,.text: 3 of 328 words differ
+GhostMaster/Shared/Objects/Powers/BanzaiStrange.cpp,1932,no,.text: 3 of 544 words differ
+GhostMaster/Shared/Objects/Powers/Blackout.cpp,3268,no,.text: 5 of 878 words differ
+GhostMaster/Shared/Objects/Powers/BlowFuse.cpp,2232,no,.text: 6 of 618 words differ
+GhostMaster/Shared/Objects/Powers/Brainwave.cpp,1656,no,.text: 4 of 478 words differ
+GhostMaster/Shared/Objects/Powers/Charm.cpp,1744,no,.rodata: 2 of 50 words differ; .text: 50 of 516 words differ
+GhostMaster/Shared/Objects/Powers/Chillout.cpp,1388,no,.text: 3 of 408 words differ
+GhostMaster/Shared/Objects/Powers/CutLights.cpp,2028,no,.text: 3 of 568 words differ
+GhostMaster/Shared/Objects/Powers/DanceMacabre.cpp,1904,no,.rodata: 2 of 54 words differ; .text: 51 of 536 words differ
+GhostMaster/Shared/Objects/Powers/Faint.cpp,1476,no,.text: 8 of 430 words differ
+GhostMaster/Shared/Objects/Powers/Fireball.cpp,4240,no,.text: 27 of 1178 words differ
+GhostMaster/Shared/Objects/Powers/FlowerPower.cpp,1240,no,.text: 2 of 370 words differ
+GhostMaster/Shared/Objects/Powers/FootSteps.cpp,904,no,.text: 4 of 286 words differ
+GhostMaster/Shared/Objects/Powers/FrozenStiff.cpp,1128,no,.text: 4 of 342 words differ
+GhostMaster/Shared/Objects/Powers/GhostPower.cpp,11136,no,.text: 23 of 2854 words differ
+GhostMaster/Shared/Objects/Powers/Howl.cpp,1340,no,.rodata: 3 of 50 words differ; .sdata: 4 of 4 words differ; .text: overlaps another file
+GhostMaster/Shared/Objects/Powers/Kinesis.cpp,4400,no,.text: 2 of 1160 words differ
+GhostMaster/Shared/Objects/Powers/Laughter.cpp,516,no,.text: 2 of 188 words differ
+GhostMaster/Shared/Objects/Powers/Leak.cpp,1408,no,.text: 2 of 412 words differ
+GhostMaster/Shared/Objects/Powers/MagicAttract.cpp,1432,no,.text: 7 of 418 words differ
+GhostMaster/Shared/Objects/Powers/NorthWind.cpp,1424,no,.rodata: 3 of 52 words differ; .sdata: overlaps another file; .text: overlaps another file
+GhostMaster/Shared/Objects/Powers/SecretDoor.cpp,3472,no,.text: 10 of 930 words differ
+GhostMaster/Shared/Objects/Powers/Sparks.cpp,2152,no,.rodata: 3 of 74 words differ; .sdata: overlaps another file; .text: overlaps another file
+GhostMaster/Shared/Objects/Powers/StayKold_Power.cpp,1084,no,.text: 2 of 332 words differ
+GhostMaster/Shared/Objects/Powers/Stench.cpp,1356,no,.text: 2 of 400 words differ
+GhostMaster/Shared/Objects/Powers/Strange.cpp,2104,no,.rodata: 3 of 74 words differ; .sdata: overlaps another file; .text: overlaps another file
+GhostMaster/Shared/Objects/Powers/SwallowedUp.cpp,1656,no,.rodata: 2 of 54 words differ; .text: 50 of 494 words differ
+GhostMaster/Shared/Objects/Powers/SwapPlaces.cpp,2744,no,.text: 11 of 746 words differ
+GhostMaster/Shared/Objects/Powers/Swarm.cpp,740,no,.text: 2 of 244 words differ
+GhostMaster/Shared/Objects/Powers/TheCalling.cpp,1248,no,.text: 3 of 372 words differ
+GhostMaster/Shared/Objects/Powers/ThunderClap.cpp,1052,no,.text: 3 of 322 words differ
+GhostMaster/Shared/Objects/Powers/Tremor.cpp,1276,no,.sdata: 2 of 4 words differ; .text: 6 of 380 words differ
+GhostMaster/Shared/Objects/Powers/Vines.cpp,1832,no,.text: 2 of 518 words differ
+GhostMaster/Shared/Objects/Powers/Wasps.cpp,4112,no,.text: 8 of 1088 words differ
+GhostMaster/Shared/Objects/Powers/WitchPower.cpp,4212,no,.text: 14 of 1116 words differ
+GhostMaster/Shared/Objects/Powers/sleep.cpp,1464,no,.text: 3 of 426 words differ
+GhostMaster/Shared/Objects/Ribbon.cpp,7836,no,.rodata: 1 of 72 words differ; .text: 54 of 2052 words differ
+GhostMaster/Shared/Objects/ScreenFadeObject.cpp,544,yes,
+GhostMaster/Shared/Objects/ScriptMessage.cpp,308,yes,
+GhostMaster/Shared/Objects/ScriptObject.cpp,2992,no,.text: 2 of 818 words differ
+GhostMaster/Shared/Objects/ShockWave.cpp,3740,no,.rodata: 1 of 46 words differ; .text: 43 of 1024 words differ
+GhostMaster/Shared/Objects/SimCam.cpp,12408,no,.rodata: 2 of 132 words differ; .text: 23 of 3168 words differ
+GhostMaster/Shared/Objects/Sphere.cpp,1400,no,.text: 1 of 354 words differ
+GhostMaster/Shared/Objects/SplineCamera.cpp,4964,no,.text: 2 of 1304 words differ
+GhostMaster/Shared/Objects/SplineEffect.cpp,10080,no,.rodata: 1 of 80 words differ; .text: 43 of 2616 words differ
+GhostMaster/Shared/Objects/Sprite3d.cpp,3056,no,.rodata: 1 of 34 words differ; .text: 40 of 850 words differ
+GhostMaster/Shared/Objects/Target.cpp,1144,no,.text: 1 of 348 words differ
+GhostMaster/Shared/Objects/Template.cpp,7748,no,.rodata: 1 of 348 words differ; .text: 41 of 2044 words differ
+GhostMaster/Shared/Objects/TrackCam.cpp,11268,no,.text: 1 of 2824 words differ
+GhostMaster/Shared/Objects/TrapDoors.cpp,2492,no,.text: 2 of 684 words differ
+GhostMaster/Shared/Objects/Trigger.cpp,3020,no,.text: 2 of 824 words differ
+GhostMaster/Shared/Objects/camera.cpp,1084,no,.rodata: 2 of 26 words differ; .text: 48 of 352 words differ
+GhostMaster/Shared/Objects/entity.cpp,8036,no,.rodata: 1 of 56 words differ; .text: 40 of 2112 words differ
+GhostMaster/Shared/Objects/fxscript.cpp,6400,no,.rodata: 3 of 240 words differ; .text: 89 of 1652 words differ
+GhostMaster/Shared/Objects/object.cpp,900,yes,
+GhostMaster/Shared/Objects/particle_actions.cpp,28708,no,.text: overlaps another file
+GhostMaster/Shared/Objects/swish.cpp,6008,no,.text: 1 of 1566 words differ
+GhostMaster/Shared/System/Mem.cpp,1820,yes,
+GhostMaster/Shared/System/heap.cpp,17124,no,.rodata: 300 of 778 words differ; .text: 33 of 4312 words differ
+GhostMaster/Shared/System/heap_def.cpp,612,yes,
+GhostMaster/Shared/System/shutdown.cpp,280,yes,
+GhostMaster/Shared/UI/Animator.cpp,1628,no,.text: 1 of 420 words differ
+GhostMaster/Shared/UI/ItemColour.cpp,396,yes,
+GhostMaster/Shared/UI/Items/Image.cpp,4108,no,.rodata: 7 of 52 words differ; .text: overlaps another file
+GhostMaster/Shared/UI/Items/Item.cpp,14184,no,.rodata: 13 of 54 words differ; .text: overlaps another file
+GhostMaster/Shared/UI/Items/Label.cpp,2716,no,.rodata: 7 of 40 words differ; .text: 73 of 776 words differ
+GhostMaster/Shared/UI/Items/Layout.cpp,304,no,.rodata: 7 of 38 words differ; .text: 4 of 84 words differ
+GhostMaster/Shared/UI/Items/Menu.cpp,8636,no,.rodata: 2 of 68 words differ; .sdata: overlaps another file; .text: 165 of 2282 words differ
+GhostMaster/Shared/UI/Items/Model3d.cpp,1448,no,.rodata: 7 of 42 words differ; .text: 39 of 382 words differ
+GhostMaster/Shared/UI/LayoutMgrs/ArcLayoutMgr.cpp,436,yes,
+GhostMaster/Shared/UI/LayoutMgrs/FlowLayoutMgr.cpp,324,yes,
+GhostMaster/Shared/UI/LayoutMgrs/GridLayoutMgr.cpp,264,yes,
+GhostMaster/Shared/UI/LayoutMgrs/LayoutMgr.cpp,700,yes,
+GhostMaster/Shared/UI/LayoutObject.cpp,2380,no,.rodata: 9 of 126 words differ; .text: 52 of 682 words differ
+GhostMaster/TestCutsceneScriptObject.cpp,1064,yes,
+GhostMaster/main.cpp,164,yes,
+GhostMaster/test_script.cpp,772,yes,
+Spirallib/BVol.cpp,12364,yes,
+Spirallib/Matrix.cpp,5128,no,.text: 6 of 1318 words differ
+Spirallib/Vector.cpp,3776,no,.text: 2 of 972 words differ
+Spirallib/geom3d.cpp,10184,yes,
+Spirallib/randnum.cpp,452,yes,

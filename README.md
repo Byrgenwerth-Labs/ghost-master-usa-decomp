@@ -110,6 +110,8 @@ In a few places the original only shows that something stood there, not what: a 
 
 <!-- status:figures -->4,347 of 4,355 functions matched (99.82%), 1,196,928 of 1,209,452 bytes (98.96%).
 
+<!-- linked:figures -->Linked: 58 of 211 files, 133,948 of 1,209,452 bytes (11.08%), come out of the linker as they are in the original, with their constants and variables. [`config/linked.csv`](config/linked.csv) says why the others don't yet: a function is open, or variables stand in another order. `python tools/link.py --write` repeats it, after `tools/compare.py`. What this project doesn't have is known to the linker only by its address.
+
 </details>
 <details>
 <summary><b>What is missing</b></summary>
@@ -123,6 +125,8 @@ The map and the figures count the code that this project decompiles: 1,209,452 o
 | Without a name: the space between functions, and small pieces of the libraries |  | 11,824 |  |
 
 [`config/left_out.csv`](config/left_out.csv) names every function of it.
+
+**Before any code is left out of this project, for whatever reason, the project's owner has to be asked.** That goes for people and for AI agents alike.
 
 </details>
 <details>

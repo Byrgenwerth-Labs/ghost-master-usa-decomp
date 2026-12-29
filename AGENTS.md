@@ -1,5 +1,7 @@
 # Source rules
 
+**Before any code is left out of this project, for whatever reason, the project's owner has to be asked.** That goes for people and for AI agents alike.
+
 What counts: every instruction and every address is the original's (`python tools/compare.py`), and `build/bin/rules` has no [match] finding. The aim is source that a programmer of 2004 could have written and that reads well; the bytes are its proof. Ask before you stretch a rule, and before any new setting, macro or odd form.
 
 - **Compiler and dialect:** SN ProDG `ee-gcc2.95.3-136`, C++ (`cc1plus.exe`), with SN's assembler, `-g -G8 -fno-exceptions`, RTTI on; seven files at `-O0`, all others at `-O2` (column `optimised` of `config/files.csv`). The seven are Scenes, actor, InputMgr, AIHuman, BaseAI, Findpath and Fireball.
