@@ -1,4 +1,33 @@
-# Gravenville: Ghost Master Chronicles decompilation (USA, build of 2004-05-07)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
+  <img src="docs/readme/banner-light.svg" alt="Gravenville. Ghost Master Chronicles, 2004. Some are still restless. With the share of its functions and code matched so far." width="100%">
+</picture>
+
+<div align="center">
+
+*A byte-matching decompilation of Gravenville: Ghost Master Chronicles*<br>
+*(PlayStation 2): C++ that the original compiler turns back*<br>
+*into the game's own instructions, function by function.*
+
+</div>
+
+<div align="center">
+
+<sub>[status](docs/status.svg) &nbsp;·&nbsp; [what the code revealed](NOTES.md) &nbsp;·&nbsp; [which C gives which code](docs/idioms.md) &nbsp;·&nbsp; [the source rules](AGENTS.md)</sub>
+
+</div>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-how-it-works-dark.svg">
+  <img src="docs/readme/heading-how-it-works-light.svg" alt="How it works" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/how-it-works-dark.svg">
+  <img src="docs/readme/how-it-works-light.svg" alt="The source in src/ is compiled again with the original compiler and options, and compared with the original, function by function." width="100%">
+</picture>
 
 A byte-matching decompilation of **Gravenville: Ghost Master Chronicles**, PlayStation 2, a build of the American version of 2004-05-07: C++ source that the compiler of the time turns into the original's exact instructions, and that a programmer can read.
 The build's executable still has its debug info, so types, names, source files and lines are the originals. The game is C++ through and through: 725 classes, inheritance over up to six steps, virtual functions, two templates, and vectors with operators. 204 of its files are optimised, 7 aren't.
@@ -8,10 +37,12 @@ Eight functions are open: `notes/open/` has the best version of each, and "Not d
 
 NOTES.md says how the compiler was found, which odd forms the source has and why, which mistakes the original has, and what is still open.
 
-No executable, picture, sound or other file of the game is in this repository, and neither is a compiler. You need your own copy of the game's executable. The texts that stand in the code are here, because the source doesn't match without them. They belong to their owners.
-This is an unofficial project, not connected with the game's developer or publishers.
+<a id="setup"></a>
 
-## Setup
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-setup-dark.svg">
+  <img src="docs/readme/heading-setup-light.svg" alt="Setup" width="100%">
+</picture>
 
 1. Put the build's executable in `orig/` as `SLUS_204.66` (23,163,112 bytes). SHA-1: `39464f3b464ceb4c55f6c0380d5516e3b0496caa`. An executable with another SHA-1 is another build and doesn't do: the scripts read names, types and lines out of this one.
 2. Get `ee-gcc2.95.3-136` from the release "compilers" of [decompme/compilers](https://github.com/decompme/compilers), in a folder of its name under `~/ps2-compilers` in WSL. It is SN Systems' GCC, for Windows. These are used, all in `lib/gcc-lib/ee/2.95.3/`:
@@ -29,7 +60,12 @@ This is an unofficial project, not connected with the game's developer or publis
 
 You need Python 3.9 or later. `pip install capstone` adds instruction text to the listings.
 
-## Working on a function
+<a id="working-on-a-function"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-working-dark.svg">
+  <img src="docs/readme/heading-working-light.svg" alt="Working on a function" width="100%">
+</picture>
 
 ```
 python tools/show.py Item::set_flash                    # the original: instructions with source lines, blocks, variables with registers
@@ -62,14 +98,30 @@ build/bin/rules                                         # check src/ against the
 A function counts as matched when its length and every instruction are identical, every address points at the same function, variable or constant as in the original, and it declares the same static variables. It must also pass the [match] rules (`rules`); until then it stands in `notes/open/`, not in `src/`.
 In a few places the original only shows that something stood there, not what: a comment that begins with `guess` says so, and NOTES.md, "Accepted forms", lists these functions.
 
-## Which files
+<table>
+<tr>
+<td>
+<details>
+<summary><b>The progress map</b></summary>
+
+<img src="docs/status.svg" alt="Progress map" width="780">
+
+<sub>Left: every function in address order; green is matched, yellow-green is open. Right: every source file, sized by its functions, filled from the bottom with its matched share. `python tools/status_chart.py` redraws it from `config/functions.csv` and `notes/open/`.</sub>
+
+<!-- status:figures -->4,347 of 4,355 functions matched (99.82%), 1,196,928 of 1,209,452 bytes (98.96%).
+
+</details>
+<details>
+<summary><b>Which files</b></summary>
 
 `src/` is the original's `C:/work/`: `GhostMaster/Game` has the game itself, with the objectives of the levels in `Objective`; `GhostMaster/Shared` what was meant for several machines (people and ghosts, effects, cameras, menus, finding the way), with the ghosts' powers in `Objects/Powers`; `GhostMaster/PS2` what is this machine's own; and `Spirallib` the mathematics and the lists. The files keep the spelling of the debug info.
 An inline function of a header stands in that header; its class stands in `include/types.h`. The compiler leaves a copy of such a function in every file that needs one. One copy counts; the 657 others are compared as well.
 
 **Left out:** Sony's libraries, the C library and the compiler's own, which have no debug info.
 
-## Compiler
+</details>
+<details>
+<summary><b>Compiler</b></summary>
 
 | | |
 |---|---|
@@ -79,7 +131,9 @@ An inline function of a header stands in that header; its class stands in `inclu
 
 NOTES.md has the evidence. There are no workarounds in the compiler.
 
-## Layout
+</details>
+<details>
+<summary><b>Layout</b></summary>
 
 | Path | |
 |---|---|
@@ -98,14 +152,18 @@ NOTES.md has the evidence. There are no workarounds in the compiler.
 | `NOTES.md` | what is known about the game's source and the compiler, and what is open |
 | `AGENTS.md` | the source rules |
 
-## Is the comparison to be trusted?
+</details>
+<details>
+<summary><b>Is the comparison to be trusted?</b></summary>
 
 `build/bin/mutate` plants a mistake in every matching function and compares again. One round over the source (`mutate -s src -n 1 -r 7`) planted 2,362 mistakes. 2,236 of them compiled, and 12 of these still matched. All were read, and none is a hole: they compile to the same code. NOTES.md, "Tests of the tools", names them.
 
 `bash tools/selftest.sh`, in WSL (`wsl.exe -e bash tools/selftest.sh`, some minutes), tests the tools: the rule checker must give exactly the findings that the examples in `tools/tests/rules` ask for, and `compare.py` and `match` must accept the right examples of the other folders and report each planted mistake.
 The examples have the names and types of the game, but most of their function bodies are made up; they aren't its source.
 
-## Not done yet
+</details>
+<details>
+<summary><b>Not done yet</b></summary>
 
 - Eight functions are open. NOTES.md, "The open functions", says what is known about each; the numbers are the instructions that differ:
 
@@ -125,7 +183,9 @@ The examples have the names and types of the game, but most of their function bo
 - The names of some locals, inline functions, macros and constants are ours, because the debug info doesn't have them. They say `// our name`, or stand in `include/names.h`.
 - Several forms of source can give the same optimised code. In 175 of 4,923 functions the debug info lists other blocks than ours, or another variable: `docs/records.md`.
 
-## Written by others
+</details>
+<details>
+<summary><b>Written by others</b></summary>
 
 The game's own source has code that its makers took from elsewhere, and ours follows it:
 
@@ -135,6 +195,23 @@ The game's own source has code that its makers took from elsewhere, and ours fol
 - `do_gluLookAt` and `r_gluInvertMatrixf` in `Spirallib/Matrix.h`: SGI's GLU.
 - `PS2/T_Movies`, `framebuf.cpp`, `tim2.cpp`, `vrview.cpp`: samples of Sony's.
 
-## Credits
+</details>
+<details>
+<summary><b>Credits</b></summary>
 
-The tools come from the decompilations of [Hard Hitter Tennis](https://github.com/lemiur/hard-hitter-tennis-decomp), Go Go Golf, [XGRA](https://github.com/lemiur/xgra-usa-decomp) and X-Men: Next Dimension. The compilers are kept by [decompme](https://github.com/decompme/compilers).
+The tools come from the decompilations of [Hard Hitter Tennis](https://github.com/Byrgenwerth-Labs/hard-hitter-tennis-decomp), Go Go Golf, [XGRA](https://github.com/Byrgenwerth-Labs/xgra-usa-decomp) and X-Men: Next Dimension. The compilers are kept by [decompme](https://github.com/decompme/compilers).
+
+</details>
+<details>
+<summary><b>Disclaimer</b></summary>
+
+No executable, picture, sound or other file of the game is in this repository, and neither is a compiler. You need your own copy of the game's executable. The texts that stand in the code are here, because the source doesn't match without them. They belong to their owners.
+This is an unofficial project, not connected with the game's developer or publishers.
+
+Rights holders who have a concern about this repository can write to the e-mail address on
+[the organization's GitHub profile](https://github.com/Byrgenwerth-Labs).
+
+</details>
+</td>
+</tr>
+</table>
