@@ -29,6 +29,25 @@ static void _change_addr(void *send, void *local)
     table->obuffer = packet->newaddr;
 }
 
+/* Read an EE-side SIF software register. */
+u_int sceSifGetSreg(int rno)
+{
+    return soft_reg[rno];
+}
+
+/* Update an EE-side SIF software register and return its new value. */
+u_int sceSifSetSreg(int rno, u_int value)
+{
+    soft_reg[rno] = value;
+    return value;
+}
+
+/* Return the command table shared by the SIF handlers. */
+void *sceSifGetDataTable(void)
+{
+    return &_data_table;
+}
+
 /* Set up SIF0 through the EE DMA registers and exchange command buffer addresses. */
 void sceSifInitCmd(void)
 {
@@ -58,9 +77,11 @@ void sceSifInitCmd(void)
     _sys_buffer[1].func = _set_sreg;
     _sys_buffer[1].data = &_data_table;
     EIntr();
+    /* D_STAT clears the pending bit on a write of one. Leave the other bits alone. */
+    i = 1 << SIF0;
     FlushCache(0);
-    if (READ_HW(D_STAT) & (1 << SIF0))
-        WRITE_HW(D_STAT, 1 << SIF0);
+    if (READ_HW(D_STAT) & i)
+        __asm__("sw %0,%1" : : "r"(i), "m"(*D_STAT) : "memory");
     if (!(READ_HW(D5_CHCR) & DMA_STR))
         sceSifSetDChain();
     sif0_handleid = AddDmacHandler(SIF0, _sceSifCmdIntrHdlr, 0);
@@ -182,47 +203,43 @@ u_int isceSifSendCmd(u_int command, void *packet, int size, void *from, void *to
     return _sceSifSendCmd(command, SEND_INTR, packet, size, from, to, length);
 }
 
-/* SIF0 interrupt. Copy whole quadwords, restart DMA and switch gp around the handler. */
+/* Exchange the EE global pointer around a command callback. The eekernel.h
+   scopes in .mdebug each name oldgp. The second exchange leaves it in $2. */
+#define CALL_HANDLER(handler, packet, entry) { \
+    void *newgp = (entry).gp; \
+    void *oldgp; \
+    __asm__("move %0,$gp\n\tmove $gp,%1" : "=&r"(oldgp) : "r"(newgp) : "memory"); \
+    handler(packet, (entry).data); \
+    __asm__("move $2,$gp\n\tmove $gp,%0" : : "r"(oldgp) : "$2", "memory"); \
+}
+
+/* SIF0 interrupt. Copy whole quadwords, restart DMA and switch gp around
+   the handler. EE sync and ei re-enable interrupts after the callback. */
 static int _sceSifCmdIntrHdlr(int chan)
 {
-    u_long128 *p, *dst, buffer[MAX_PACKET / 16];
+    u_long128 *p, buffer[MAX_PACKET / 16];
     sceSifCmdDataTable *pScdt = &_data_table;
     sceSifCmdHdr *pSch = pScdt->cpbuffer;
     sceSifCmdHandler f;
-    int s;
+    int i, s;
     s = pSch->psize;
     if (!s)
         return 0;
     s = (s + 15) / 16;
     pSch->psize = 0;
     p = (u_long128 *)pSch;
-    dst = buffer;
-    while (s > 0) {
-        *dst++ = *p++;
-        --s;
-    }
+    for (i = 0; i < s; ++i)
+        buffer[i] = *p++;
     isceSifSetDChain();
     pSch = (sceSifCmdHdr *)buffer;
     if (pSch->fcode & SIF_SYS_CMD) {
-        s = pSch->fcode & ~SIF_SYS_CMD;
-        if (s < pScdt->ssize && (f = pScdt->sysdata[s].func)) {
-            void *newgp = pScdt->sysdata[s].gp;
-            void *oldgp;
-            __asm__("move %0,$gp" : "=r"(oldgp) : : "memory");
-            __asm__("move $gp,%0" : : "r"(newgp) : "memory");
-            f(buffer, pScdt->sysdata[s].data);
-            __asm__("move $gp,%0" : : "r"(oldgp) : "memory");
-        }
+        i = pSch->fcode & ~SIF_SYS_CMD;
+        if (i < pScdt->ssize && (f = pScdt->sysdata[i].func))
+            CALL_HANDLER(f, buffer, pScdt->sysdata[i]);
     } else {
-        s = pSch->fcode;
-        if (s < pScdt->usize && (f = pScdt->userdata[s].func)) {
-            void *newgp = pScdt->userdata[s].gp;
-            void *oldgp;
-            __asm__("move %0,$gp" : "=r"(oldgp) : : "memory");
-            __asm__("move $gp,%0" : : "r"(newgp) : "memory");
-            f(buffer, pScdt->userdata[s].data);
-            __asm__("move $gp,%0" : : "r"(oldgp) : "memory");
-        }
+        i = pSch->fcode;
+        if (i < pScdt->usize && (f = pScdt->userdata[i].func))
+            CALL_HANDLER(f, buffer, pScdt->userdata[i]);
     }
     __asm__("sync\n\tei");
     return 0;

@@ -13,22 +13,25 @@ void _extrainfo(MpegSys *sys)
         _flushBuf(sys, 8);
 }
 
-/* Track the greatest temporal index across groups. The ten-bit rollover
-   for negative references is a guess. */
-static void _updateTempTackData(MpegSys *sys, int reference)
+/* Track the greatest temporal index across groups. The reference used for
+   rollover starts at zero on each call in this build (role is a guess). */
+static void _updateTempTackData(MpegSys *sys, int temporal)
 {
+    int prev = 0;
     int wrap = 0;
 
-    if (sys->pictureType != B_TYPE && reference != 0) {
-        if (reference < 0 && !sys->newGop)
-            wrap = 1;
+    if (sys->pictureType != B_TYPE && temporal != prev) {
+        if (temporal < prev)
+            wrap = !sys->newGop;
         sys->newGop = 0;
+        prev = temporal;
     }
-    sys->temporalIndex = sys->temporalBase + reference;
-    if (wrap)
+    sys->temporalIndex = sys->temporalBase + temporal;
+    /* The decoder compares against the updated reference at 0x21b3d0. */
+    if (wrap && temporal <= prev)
         sys->temporalIndex += TEMPORAL_PERIOD;
-    if (sys->temporalIndex > sys->maxTemporalIndex)
-        sys->maxTemporalIndex = sys->temporalIndex;
+    sys->maxTemporalIndex = (sys->temporalIndex > sys->maxTemporalIndex)
+        ? sys->temporalIndex : sys->maxTemporalIndex;
 }
 
 /* Skip the GOP time code and record its two reference flags. */
@@ -165,7 +168,7 @@ int _updateRefImage(MpegSys *sys, int secondField)
         sys->frame.current = sys->frame.aux;
         sys->top.current = sys->top.aux;
         sys->bottom.current = sys->bottom.aux;
-        if (sys->referenceCounts[0] + sys->referenceCounts[1] >= needed) {
+        if (sys->pictureCounts[I_TYPE - 1] + sys->pictureCounts[P_TYPE - 1] >= needed) {
             sys->forceBrokenLink = 0;
             sys->brokenLink = 0;
             sys->closedGop = 0;
@@ -297,8 +300,8 @@ void _cpr8(MpegSys *sys, RefImage *image)
                 ;
             while (readEEReg(&D8_QWC))
                 ;
-            source += bytes;
             dest += stride;
+            source += bytes;
         }
         base += sys->outBlocks * (MB_BYTES / 2);
     }
@@ -416,8 +419,8 @@ void _dispRefImageField(MpegSys *sys, RefImage *top, RefImage *bottom, int frame
    and the scratchpad channel registers. */
 static void dmaRefImage(MpegSys *sys)
 {
-    static MpegDmaTag _sprtagdata[32] __attribute__((aligned(64)));
-    MpegDmaTag *tag = (MpegDmaTag *)UNCACHED(_sprtagdata);
+    static MpegDmaTag _sprtagdata[32] __attribute__((aligned(DMA_ALIGNMENT)));
+    MpegDmaTag *tag = UNCACHED(_sprtagdata);
     int index = sys->dmaIndex;
     int count = sys->dma[index].count;
     int i, intr;

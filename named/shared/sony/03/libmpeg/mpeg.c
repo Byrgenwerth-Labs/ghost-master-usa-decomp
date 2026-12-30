@@ -4,7 +4,7 @@
 
 static char __ps2_libinfo__[16] = "PsIIlibmpeg 2800";
 
-#define IMAGE_ADDR(p) UNCACHED((u_int)(p) & 0x0fffffff)
+#define IMAGE_ADDR(p) UNCACHED((u_int)(p) & DMA_PHYSICAL)
 #define IPU_SCRATCH ((void *)0x70003600)
 static int _getpic(sceMpeg *);
 static int _decodeOrSkip(sceMpeg *, int, int);
@@ -20,8 +20,8 @@ int sceMpegInit(void)
     WRITE_HW(D_ENABLEW, *D_ENABLER & ~DMA_SUSPEND);
     if (enabled)
         EIntr();
-    WRITE_HW(D3_QWC, 0);
-    WRITE_HW(D4_QWC, 0);
+    *D3_QWC = 0;
+    *D4_QWC = 0;
     sceIpuInit();
     return 1;
 }
@@ -388,7 +388,7 @@ static int _getpic(sceMpeg *mp)
     MpegSys *sys = mp->sys;
     int result = 0, type = I_PICTURE;
     sys->end = 0;
-    if ((u_int)sys->image & 63) {
+    if ((u_int)sys->image & (CACHE_LINE_SIZE - 1)) {
         _Error1(sys, "image buffer needs to be aligned to 64byte boundary(0x%08x)", (u_int)sys->image);
         return -1;
     }

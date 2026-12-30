@@ -252,9 +252,10 @@ static __inline__ void bind_delay(void)
 int sceCdLayerSearchFile(sceCdlFILE *file, const char *name, int layer)
 {
     int i, result;
+
     cmd_sem_init();
     result = PollSema(_sceCd_ncmd_semid);
-    if (result != _sceCd_ncmd_semid) {
+    if (_sceCd_ncmd_semid != result) {
         return 0;
     }
     ncmd_sema_keep_cmd = CD_SEARCH;
@@ -323,8 +324,11 @@ int sceCdSearchFile(sceCdlFILE *file, const char *name)
 /* Take the N command semaphore and bind the client on first use. */
 int _sceCd_ncmd_prechk(int command)
 {
+    int polled;
+
     cmd_sem_init();
-    if (_sceCd_ncmd_semid != PollSema(_sceCd_ncmd_semid)) {
+    polled = PollSema(_sceCd_ncmd_semid);
+    if (_sceCd_ncmd_semid != polled) {
         if (SCE_CD_debug > 0) {
             scePrintf("Ncmd fail sema cur_cmd:%d keep_cmd:%d\n", command, ncmd_sema_keep_cmd);
         }
@@ -339,11 +343,12 @@ int _sceCd_ncmd_prechk(int command)
     sceSifInitRpc(0);
     if (_ncmd_bind < 0) {
         for (;;) {
-            while (sceSifBindRpc(&_sceCd_cd_ncmd, CD_SERVER_N, 0) < 0) {
+            if (sceSifBindRpc(&_sceCd_cd_ncmd, CD_SERVER_N, 0) < 0) {
                 if (SCE_CD_debug > 0) {
                     scePrintf("Libcdvd bind err N CMD\n");
                 }
                 bind_delay();
+                continue;
             }
             if (_sceCd_cd_ncmd.serve) {
                 break;
@@ -408,8 +413,11 @@ int sceCdSyncS(int mode)
 /* Take the S command semaphore and bind the client on first use. */
 int _sceCd_scmd_prechk(int command)
 {
+    int polled;
+
     cmd_sem_init();
-    if (_sceCd_scmd_semid != PollSema(_sceCd_scmd_semid)) {
+    polled = PollSema(_sceCd_scmd_semid);
+    if (_sceCd_scmd_semid != polled) {
         if (SCE_CD_debug > 0) {
             scePrintf("Scmd fail sema cur_cmd:%d keep_cmd:%d\n", command, scmd_sema_keep_cmd);
         }
@@ -424,11 +432,12 @@ int _sceCd_scmd_prechk(int command)
     sceSifInitRpc(0);
     if (_scmd_bind < 0) {
         for (;;) {
-            while (sceSifBindRpc(&_sceCd_cd_scmd, CD_SERVER_S, 0) < 0) {
+            if (sceSifBindRpc(&_sceCd_cd_scmd, CD_SERVER_S, 0) < 0) {
                 if (SCE_CD_debug > 0) {
                     scePrintf("Libcdvd bind err S cmd\n");
                 }
                 bind_delay();
+                continue;
             }
             if (_sceCd_cd_scmd.serve) {
                 break;
@@ -459,7 +468,8 @@ int sceCdInit(int mode)
 {
     static int c_cnt = 0;
     int result, version1, version2, status;
-    CdInitReply *reply = (CdInitReply *)_sceCd_scmdrdata;
+    CdInitReply *reply;
+
     if (sceCdSyncS(CD_POLL)) {
         return 0;
     }
@@ -484,19 +494,21 @@ int sceCdInit(int mode)
             continue;
         }
         if (cdit.serve) {
+            _i_mode = mode;
+            _it_bind = 0;
+            sceSifWriteBackDCache(&_i_mode, sizeof(_i_mode));
+            if (sceSifCallRpc(&cdit, 0, 0, &_i_mode, sizeof(_i_mode),
+                              _sceCd_scmdrdata, sizeof(CdInitReply), NULL, NULL) < 0) {
+                Init_seq = 0;
+                return 0;
+            }
             break;
         }
         bind_delay();
     }
-    _i_mode = mode;
-    _it_bind = 0;
-    sceSifWriteBackDCache(&_i_mode, sizeof(_i_mode));
-    if (sceSifCallRpc(&cdit, 0, 0, &_i_mode, sizeof(_i_mode),
-                      reply, sizeof(*reply), NULL, NULL) < 0) {
-        Init_seq = 0;
-        return 0;
-    }
+
     /* guess - the two middle words are fixed-point version numbers. */
+    reply = (CdInitReply *)_sceCd_scmdrdata;
     status = *(int *)UNCACHED(&reply->status);
     version1 = *(int *)UNCACHED(&reply->version1);
     version2 = *(int *)UNCACHED(&reply->version2);
@@ -506,7 +518,7 @@ int sceCdInit(int mode)
             SCE_CD_debug = 1;
         } else if (version1 / CD_VERSION_UNIT < CD_MIN_VERSION ||
                    version2 / CD_VERSION_UNIT < CD_MIN_VERSION) {
-            result = 2;
+            result = CD_INIT_OLD_VERSION;
         }
     }
     Init_seq = 0;
@@ -520,6 +532,8 @@ int sceCdInit(int mode)
         _sceCd_scmd_semid = -1;
         cb_semid = -1;
         break;
+    case CD_INIT_NORMAL:
+    case CD_INIT_NO_DISC:
     default:
         cmd_sem_init();
         PowerOffCB();
@@ -531,12 +545,14 @@ int sceCdInit(int mode)
 /* Query the older disk-ready service under the S command lock. */
 int sceCdDiskReady_old(int mode)
 {
-    int result;
+    int polled, result;
+
     if (SCE_CD_debug > 0) {
         scePrintf("OLD DiskReady Call\n");
     }
     cmd_sem_init();
-    if (_sceCd_scmd_semid != PollSema(_sceCd_scmd_semid)) {
+    polled = PollSema(_sceCd_scmd_semid);
+    if (_sceCd_scmd_semid != polled) {
         return CD_NOT_READY;
     }
     if (sceCdSyncS(CD_POLL)) {
@@ -578,18 +594,20 @@ int sceCdDiskReady_old(int mode)
 /* Try the dedicated ready service, falling back if no server appears. */
 int sceCdDiskReady(int mode)
 {
-    int result;
+    int polled, result;
     int retries;
+
     if (SCE_CD_debug > 0) {
         scePrintf("NEW DiskReady Call\n");
     }
     cmd_sem_init();
-    if (_sceCd_rcmd_semid != PollSema(_sceCd_rcmd_semid)) {
+    polled = PollSema(_sceCd_rcmd_semid);
+    if (_sceCd_rcmd_semid != polled) {
         return mode == CD_READY_QUERY ? -1 : CD_NOT_READY;
     }
     sceSifInitRpc(0);
+    retries = 0;
     if (_scmd_dr_bind < 0) {
-        retries = 0;
         for (;;) {
             if (sceSifBindRpc(&cddr, CD_SERVER_READY, 0) < 0) {
                 if (SCE_CD_debug > 0) {
@@ -601,11 +619,13 @@ int sceCdDiskReady(int mode)
             if (cddr.serve) {
                 break;
             }
-            if (retries++ > CD_READY_RETRIES) {
+            /* Only a successful bind with no server counts toward fallback. */
+            if (retries > CD_READY_RETRIES) {
                 SignalSema(_sceCd_rcmd_semid);
                 return sceCdDiskReady_old(mode);
             }
             bind_delay();
+            retries++;
         }
         _scmd_dr_bind = 0;
     }

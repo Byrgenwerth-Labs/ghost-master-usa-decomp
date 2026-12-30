@@ -44,8 +44,7 @@ TWO52[2]={
 {
 	__int32_t i0,j0,sx;
 	__uint32_t i,i1;
-	double t;
-	volatile double w;
+	double t,w;	/* changed for this game: w is not volatile on EE.  */
 	EXTRACT_WORDS(i0,i1,x);
 	sx = (i0>>31)&1;
 	j0 = ((i0>>20)&0x7ff)-0x3ff;

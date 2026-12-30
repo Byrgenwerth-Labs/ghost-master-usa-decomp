@@ -56,30 +56,33 @@ void _getAllRefs(MpegDecoder *dec, int x, int y, int type, int motion,
                  MotionVectors pmv, FieldSelect select, int *dmv)
 {
     int blend = 0;
+    /* Frame prediction uses alternate scanlines for each field.
+     * For field pictures select the reference pair instead. */
+    int field = 1;
     int derived[2][2];
     RefFrame *fields[2][2];
-    int parity, useCurrent;
+    int parity;
     dec->block[dec->current].count = 0;
     if ((type & MB_FORWARD) || dec->pictureType == P_TYPE) {
         if (dec->pictureStructure == FRAME_PICTURE) {
             if (motion == MC_FRAME || !(type & MB_FORWARD)) {
-                _getRef0(dec, dec->frame[0], 0, 0, 0, 16, x, y,
+                _getRef0(dec, dec->frame[0], 0, 0, 0, MB_HEIGHT, x, y,
                          pmv[0][0][0], pmv[0][0][1], 0, 0);
             } else if (motion == MC_FIELD) {
-                _getRef0(dec, dec->frame[0], select[0][0], 0, 0, 8, x, y,
-                         pmv[0][0][0], pmv[0][0][1] >> 1, 1, 0);
-                _getRef0(dec, dec->frame[0], select[1][0], 1, 0, 8, x, y,
-                         pmv[1][0][0], pmv[1][0][1] >> 1, 1, 0);
+                _getRef0(dec, dec->frame[0], select[0][0], 0, 0, FIELD_ROWS, x, y,
+                         pmv[0][0][0], pmv[0][0][1] >> 1, field, 0);
+                _getRef0(dec, dec->frame[0], select[1][0], 1, 0, FIELD_ROWS, x, y,
+                         pmv[1][0][0], pmv[1][0][1] >> 1, field, 0);
             } else if (motion == MC_DMV) {
                 _dualPrimeVector(dec, derived, dmv, pmv[0][0][0], pmv[0][0][1] >> 1);
-                _getRef0(dec, dec->frame[0], 0, 0, 0, 8, x, y,
-                         pmv[0][0][0], pmv[0][0][1] >> 1, 1, 0);
-                _getRef0(dec, dec->frame[0], 1, 0, 0, 8, x, y,
-                         derived[0][0], derived[0][1], 1, 1);
-                _getRef0(dec, dec->frame[0], 1, 1, 0, 8, x, y,
-                         pmv[0][0][0], pmv[0][0][1] >> 1, 1, 0);
-                _getRef0(dec, dec->frame[0], 0, 1, 0, 8, x, y,
-                         derived[1][0], derived[1][1], 1, 1);
+                _getRef0(dec, dec->frame[0], 0, 0, 0, FIELD_ROWS, x, y,
+                         pmv[0][0][0], pmv[0][0][1] >> 1, field, 0);
+                _getRef0(dec, dec->frame[0], 1, 0, 0, FIELD_ROWS, x, y,
+                         derived[0][0], derived[0][1], field, 1);
+                _getRef0(dec, dec->frame[0], 1, 1, 0, FIELD_ROWS, x, y,
+                         pmv[0][0][0], pmv[0][0][1] >> 1, field, 0);
+                _getRef0(dec, dec->frame[0], 0, 1, 0, FIELD_ROWS, x, y,
+                         derived[1][0], derived[1][1], field, 1);
             } else {
                 _Error1(dec, "(a) invalid motion_type(%d)-0", motion);
             }
@@ -89,24 +92,29 @@ void _getAllRefs(MpegDecoder *dec, int x, int y, int type, int motion,
             fields[0][1] = dec->bottom[0];
             fields[1][0] = dec->top[1];
             fields[1][1] = dec->bottom[1];
-            useCurrent = dec->pictureType == P_TYPE && dec->secondField &&
-                         parity != select[0][0];
+            if (dec->pictureType == P_TYPE && dec->secondField &&
+                parity != select[0][0]) {
+                field = 1;
+            } else {
+                field = 0;
+            }
             if (motion == MC_FIELD || !(type & MB_FORWARD)) {
-                _getRef0(dec, fields[useCurrent][select[0][0]], 0, 0, 0, 16, x, y,
+                _getRef0(dec, fields[field][select[0][0]], 0, 0, 0, MB_HEIGHT, x, y,
                          pmv[0][0][0], pmv[0][0][1], 0, 0);
             } else if (motion == MC_16X8) {
-                _getRef0(dec, fields[useCurrent][select[0][0]], 0, 0, 0, 8, x, y,
+                _getRef0(dec, fields[field][select[0][0]], 0, 0, 0, FIELD_ROWS, x, y,
                          pmv[0][0][0], pmv[0][0][1], 0, 0);
-                useCurrent = dec->pictureType == P_TYPE && dec->secondField &&
-                             parity != select[1][0];
-                _getRef0(dec, fields[useCurrent][select[1][0]], 0, 0, 8, 8, x, y,
+                field = dec->pictureType == P_TYPE && dec->secondField &&
+                        parity != select[1][0];
+                _getRef0(dec, fields[field][select[1][0]], 0, 0, FIELD_ROWS, FIELD_ROWS, x, y,
                          pmv[1][0][0], pmv[1][0][1], 0, 0);
             } else if (motion == MC_DMV) {
-                useCurrent = dec->secondField != 0;
+                if (dec->secondField) field = 1;
+                else field = 0;
                 _dualPrimeVector(dec, derived, dmv, pmv[0][0][0], pmv[0][0][1]);
-                _getRef0(dec, fields[0][parity], 0, 0, 0, 16, x, y,
+                _getRef0(dec, fields[0][parity], 0, 0, 0, MB_HEIGHT, x, y,
                          pmv[0][0][0], pmv[0][0][1], 0, 0);
-                _getRef0(dec, fields[useCurrent][!parity], 0, 0, 0, 16, x, y,
+                _getRef0(dec, fields[field][!parity], 0, 0, 0, MB_HEIGHT, x, y,
                          derived[0][0], derived[0][1], 0, 1);
             } else {
                 _Error1(dec, "(b) invalid motion_type(%d)-1", motion);
@@ -116,48 +124,30 @@ void _getAllRefs(MpegDecoder *dec, int x, int y, int type, int motion,
     }
     if (type & MB_BACKWARD) {
         if (dec->pictureStructure == FRAME_PICTURE) {
+            field = 1;
             if (motion == MC_FRAME) {
-                _getRef0(dec, dec->frame[1], 0, 0, 0, 16, x, y,
+                _getRef0(dec, dec->frame[1], 0, 0, 0, MB_HEIGHT, x, y,
                          pmv[0][1][0], pmv[0][1][1], 0, blend);
             } else {
-                _getRef0(dec, dec->frame[1], select[0][1], 0, 0, 8, x, y,
-                         pmv[0][1][0], pmv[0][1][1] >> 1, 1, blend);
-                _getRef0(dec, dec->frame[1], select[1][1], 1, 0, 8, x, y,
-                         pmv[1][1][0], pmv[1][1][1] >> 1, 1, blend);
+                _getRef0(dec, dec->frame[1], select[0][1], 0, 0, FIELD_ROWS, x, y,
+                         pmv[0][1][0], pmv[0][1][1] >> 1, field, blend);
+                _getRef0(dec, dec->frame[1], select[1][1], 1, 0, FIELD_ROWS, x, y,
+                         pmv[1][1][0], pmv[1][1][1] >> 1, field, blend);
             }
         } else if (motion == MC_FIELD) {
-            _getRef0(dec, select[0][1] ? dec->bottom[1] : dec->top[1], 0, 0, 0, 16,
-                     x, y, pmv[0][1][0], pmv[0][1][1], 0, blend);
+            _getRef0(dec, select[0][1] ? dec->bottom[1] : dec->top[1],
+                     0, 0, 0, MB_HEIGHT, x, y,
+                     pmv[0][1][0], pmv[0][1][1], 0, blend);
         } else if (motion == MC_16X8) {
-            _getRef0(dec, select[0][1] ? dec->bottom[1] : dec->top[1], 0, 0, 0, 8,
-                     x, y, pmv[0][1][0], pmv[0][1][1], 0, blend);
-            _getRef0(dec, select[1][1] ? dec->bottom[1] : dec->top[1], 0, 0, 8, 8,
-                     x, y, pmv[1][1][0], pmv[1][1][1], 0, blend);
+            _getRef0(dec, select[0][1] ? dec->bottom[1] : dec->top[1],
+                     0, 0, 0, FIELD_ROWS, x, y,
+                     pmv[0][1][0], pmv[0][1][1], 0, blend);
+            _getRef0(dec, select[1][1] ? dec->bottom[1] : dec->top[1],
+                     0, 0, FIELD_ROWS, FIELD_ROWS, x, y,
+                     pmv[1][1][0], pmv[1][1][1], 0, blend);
         } else {
             _Error1(dec, "(c) invalid motion_type(%d)-2", motion);
         }
-    }
-}
-
-/* Split an interpolated region at the macroblock row boundary. A vertical
- * half-pel filter needs one extra source row for its last output sample. */
-static inline void splitRows(RefRegion *region, int y, int height, int field,
-                             int width, int half)
-{
-    if (half) {
-        if (y + (height << field) >= width) {
-            region->rows = (width >> field) - (y >> field) - 1;
-            region->moreRows = height - region->rows;
-        } else {
-            region->rows = height;
-            region->moreRows = 0;
-        }
-    } else if (y + (height << field) > width) {
-        region->rows = (width >> field) - (y >> field);
-        region->moreRows = height - region->rows;
-    } else {
-        region->rows = height;
-        region->moreRows = 0;
     }
 }
 
@@ -165,50 +155,92 @@ static inline void splitRows(RefRegion *region, int y, int height, int field,
 void _getRef0(MpegDecoder *dec, RefFrame *ref, int sourceField, int destField,
               int offset, int height, int x, int y, int dx, int dy, int field, int blend)
 {
-    MotionBlock *block = &dec->block[dec->current];
-    int index = block->count;
-    RefRegion *luma = &block->y[index], *chroma = &block->c[index];
-    int px = x + (dx >> 1);
-    int py = y + offset + sourceField + (field ? (dy >> 1) * 2 : dy >> 1);
-    int column = px >> 4, row = py >> 4;
-    int tile = column * ref->mbHeight + row;
-    int cx, cy, cColumn, cRow, filter;
-    u_char *base;
     short *predict = dec->prediction;
+    int index = dec->block[dec->current].count;
+    RefRegion *luma = &dec->block[dec->current].y[index];
+    RefRegion *chroma = &dec->block[dec->current].c[index];
+    int halfX, halfY;
+    int px = (dx >> 1) + x;
+    int py, column, row, tile;
+    int cColumn, cRow, filter, tileDelta;
+    u_char *base;
 
-    px -= column * MB_WIDTH;
-    py -= row * MB_WIDTH;
-    luma->x = px;
+    if (field)
+        py = (dy >> 1) * 2 + offset + (y + sourceField);
+    else
+        py = (dy >> 1) + offset + (y + sourceField);
+    column = px >> 4;
+    row = py >> 4;
+    tile = column * ref->mbHeight + row;
+    py -= row * MB_HEIGHT;
+    halfX = dx & 1;
+    halfY = dy & 1;
+    luma->x = px - column * MB_WIDTH;
     luma->prediction = predict + (destField + offset) * MB_WIDTH;
-    splitRows(luma, py, height, field, MB_WIDTH, dy & 1);
-    base = block->tiles + index * (4 * MB_SIZE);
+    /* The vertical half-pel filter needs an extra row from below. */
+    if (halfY) {
+        if (py + (height << field) >= MB_HEIGHT) {
+            luma->rows = (MB_HEIGHT >> field) - (py >> field) - 1;
+            luma->moreRows = height - luma->rows;
+        } else {
+            luma->rows = height;
+            luma->moreRows = 0;
+        }
+    } else if (py + (height << field) > MB_HEIGHT) {
+        luma->rows = (MB_HEIGHT >> field) - (py >> field);
+        luma->moreRows = height - luma->rows;
+    } else {
+        luma->rows = height;
+        luma->moreRows = 0;
+    }
+    base = dec->block[dec->current].tiles + index * (4 * MB_SIZE);
+    luma->stride = MB_WIDTH << field;
     luma->left = base + py * MB_WIDTH;
     luma->right = base + 2 * MB_SIZE + py * MB_WIDTH;
-    luma->stride = MB_WIDTH << field;
-    filter = (blend << 2) | ((dx & 1) << 1) | (dy & 1);
+    filter = (blend << 2) | (halfX << 1) | halfY;
 
+    /* Chroma has half the resolution. Round the motion toward zero. */
     dx /= 2;
     dy /= 2;
     height >>= 1;
     offset >>= 1;
-    cx = (x >> 1) + (dx >> 1);
-    cy = (y >> 1) + offset + sourceField + (field ? (dy >> 1) * 2 : dy >> 1);
-    cColumn = cx >> 3;
-    cRow = cy >> 3;
-    cx -= cColumn * C_WIDTH;
-    cy -= cRow * C_WIDTH;
-    chroma->x = cx;
+    px = (dx >> 1) + (x >> 1);
+    if (field)
+        py = (dy >> 1) * 2 + offset + ((y >> 1) + sourceField);
+    else
+        py = (dy >> 1) + offset + ((y >> 1) + sourceField);
+    cColumn = px >> 3;
+    cRow = py >> 3;
+    py -= cRow * C_WIDTH;
+    halfX = dx & 1;
+    halfY = dy & 1;
+    chroma->x = px - cColumn * C_WIDTH;
     chroma->prediction = predict + Y_SIZE + (destField + offset) * C_WIDTH;
-    splitRows(chroma, cy, height, field, C_WIDTH, dy & 1);
+    if (halfY) {
+        if (py + (height << field) >= C_WIDTH) {
+            chroma->rows = (C_WIDTH >> field) - (py >> field) - 1;
+            chroma->moreRows = height - chroma->rows;
+        } else {
+            chroma->rows = height;
+            chroma->moreRows = 0;
+        }
+    } else if (py + (height << field) > C_WIDTH) {
+        chroma->rows = (C_WIDTH >> field) - (py >> field);
+        chroma->moreRows = height - chroma->rows;
+    } else {
+        chroma->rows = height;
+        chroma->moreRows = 0;
+    }
     chroma->stride = C_WIDTH << field;
-    base += ((cColumn - column) * 2 + cRow - row) * MB_SIZE;
-    chroma->left = base + Y_SIZE + cy * C_WIDTH;
-    chroma->right = base + 2 * MB_SIZE + Y_SIZE + cy * C_WIDTH;
-    block->luma[index] = _rix[filter];
-    block->chroma[index] = _ri0[(blend << 2) | ((dx & 1) << 1) | (dy & 1)];
-    block->left[index] = ref->pixels + tile * MB_SIZE;
-    block->right[index] = ref->pixels + (tile + ref->mbHeight) * MB_SIZE;
-    ++block->count;
+    tileDelta = (cColumn - column) * 2 + (cRow - row);
+    dec->block[dec->current].luma[index] = _rix[filter];
+    base += tileDelta * MB_SIZE;
+    chroma->left = base + Y_SIZE + py * C_WIDTH;
+    chroma->right = base + 2 * MB_SIZE + Y_SIZE + py * C_WIDTH;
+    dec->block[dec->current].chroma[index] = _ri0[(blend << 2) | (halfX << 1) | halfY];
+    dec->block[dec->current].left[index] = ref->pixels + tile * MB_SIZE;
+    dec->block[dec->current].right[index] = ref->pixels + (tile + ref->mbHeight) * MB_SIZE;
+    ++dec->block[dec->current].count;
 }
 
 /* Apply all reference filters, then pack the reconstructed macroblock. */
@@ -1324,7 +1356,7 @@ int _waitBdecOut(MpegDecoder *dec)
 {
     int ok = 1;
     long top;
-    u_int bit;
+    u_int bp;
     sceMpegCbData input;
     _waitIpuIdle(dec);
     while (FROM_IPU_QWC && !(IPU_CTRL & IPU_ECD)) {
@@ -1337,10 +1369,15 @@ int _waitBdecOut(MpegDecoder *dec)
             return 0;
         }
     }
+    bp = IPU_BP;
     top = IPU_TOP;
-    bit = IPU_BP & 31;
     dec->bits = top;
-    dec->validBits = top < 0 ? (bit ? 32 - bit : 0) : 32;
+    if (top < 0) {
+        u_int bit = bp & 31;
+        dec->validBits = bit ? 32 - bit : 0;
+    } else {
+        dec->validBits = 32;
+    }
     if (IPU_CTRL & IPU_ECD) {
         sceMpegCbData cb;
         int intr;
@@ -1405,12 +1442,12 @@ int _mbAddressIncrement(MpegDecoder *dec)
         switch (code) {
         case MBA_ESCAPE:
             again = 1;
-            increment += 33;
+            increment += MBA_ESCAPE_STEP;
             break;
         case 0: {
-            u_int next = _peepBit(dec, 11);
-            if (dec->mpeg2 && next == 15) {
-                _flushBuf(dec, 11);
+            u_int next = _peepBit(dec, MBA_STUFFING_BITS);
+            if (dec->mpeg2 && next == MBA_STUFFING_CODE) {
+                _flushBuf(dec, MBA_STUFFING_BITS);
                 again = 1;
                 break;
             }
@@ -1717,11 +1754,9 @@ void _waitIpuIdle(MpegDecoder *dec)
             stopIpu();
             return;
         }
-        if (count > IPU_POLL_LIMIT) {
+        if (count++ > IPU_POLL_LIMIT) {
             _dispatchMpegCbNodata(dec->mpeg);
             count = 0;
-        } else {
-            ++count;
         }
     }
 }
@@ -1736,11 +1771,9 @@ long _waitIpuIdle64(MpegDecoder *dec)
             stopIpu();
             break;
         }
-        if (count > IPU_POLL_LIMIT) {
+        if (count++ > IPU_POLL_LIMIT) {
             _dispatchMpegCbNodata(dec->mpeg);
             count = 0;
-        } else {
-            ++count;
         }
     }
     return result;
@@ -1774,15 +1807,13 @@ int _ipuVdec(MpegDecoder *dec, int table)
             stopIpu();
             return 0;
         }
-        if (count > IPU_POLL_LIMIT) {
+        if (count++ > IPU_POLL_LIMIT) {
             _dispatchMpegCbNodata(dec->mpeg);
             count = 0;
-        } else {
-            ++count;
         }
     }
-    top = IPU_TOP;
     bp = IPU_BP;
+    top = IPU_TOP;
     dec->bits = top;
     if (top < 0) {
         bp &= 31;
@@ -1926,7 +1957,7 @@ void _extensionAndUserData(MpegDecoder *dec)
         if (start == EXTENSION_START) {
             _flushBuf(dec, 32);
             id = _nextBit(dec, 4);
-            id = id <= 10 ? id : 0;
+            id = id < sizeof(reader) / sizeof(reader[0]) ? id : 0;
             reader[id](dec);
             _nextStartCode(dec);
         } else {
@@ -1945,18 +1976,18 @@ void _pictureCodingExtension(MpegDecoder *dec)
     dec->fCode[1][0] = _nextBit(dec, 4);
     dec->fCode[1][1] = _nextBit(dec, 4);
     value = _nextBit(dec, 2);
-    IPU_CONFIG = (IPU_CONFIG & ~(3 << IPU_IDP)) | (value << IPU_IDP);
+    IPU_CTRL = (IPU_CTRL & ~(3 << IPU_IDP)) | (value << IPU_IDP);
     dec->pictureStructure = _nextBit(dec, 2);
     if (!dec->firstStructure) dec->firstStructure = dec->pictureStructure;
     dec->topFieldFirst = _nextBit(dec, 1);
     dec->framePredFrameDct = _nextBit(dec, 1);
     dec->concealment = _nextBit(dec, 1);
     value = _nextBit(dec, 1);
-    IPU_CONFIG = (IPU_CONFIG & ~(1 << IPU_QST)) | (value << IPU_QST);
+    IPU_CTRL = (IPU_CTRL & ~(1 << IPU_QST)) | (value << IPU_QST);
     value = _nextBit(dec, 1);
-    IPU_CONFIG = (IPU_CONFIG & ~(1 << IPU_IVF)) | (value << IPU_IVF);
+    IPU_CTRL = (IPU_CTRL & ~(1 << IPU_IVF)) | (value << IPU_IVF);
     value = _nextBit(dec, 1);
-    IPU_CONFIG = (IPU_CONFIG & ~(1 << IPU_AS)) | (value << IPU_AS);
+    IPU_CTRL = (IPU_CTRL & ~(1 << IPU_AS)) | (value << IPU_AS);
     dec->repeatFirstField = _nextBit(dec, 1);
     _nextBit(dec, 1); /* chroma_420_type */
     dec->progressiveFrame = _nextBit(dec, 1);

@@ -14,7 +14,8 @@
 static void _initRefImages(RefImage *frame0, RefImage *frame1, RefImage *frame2,
                            RefImage *top0, RefImage *top1, RefImage *top2,
                            RefImage *bottom0, RefImage *bottom1, RefImage *bottom2,
-                           u_char *buf0, u_char *buf1, u_char *buf2, int width, int height);
+                           sceIpuRAW8 *buf0, sceIpuRAW8 *buf1, sceIpuRAW8 *buf2,
+                           int width, int height);
 
 /* Start a new sequence in MPEG-1 mode until an extension says otherwise. */
 void _initSeqAgain(MpegSys *sys)
@@ -48,13 +49,13 @@ void _clearOnce(MpegSys *sys)
     sys->dmaIndex = 0;
 }
 
-/* Suspend the DMAC while stopping both IPU channels and the scratchpad input,
-   then clear their transfer counts and reset the IPU using EE register I/O. */
+/* Invalidate the bit cache and clear the DC reset flag. Use EE register
+   assembly to stop both IPU channels and scratchpad input before IPU reset. */
 void _clearEach(MpegSys *sys)
 {
     int intr;
-    sys->firstPicture = 1;
-    sys->unknown1C8 = 0;
+    sys->bitCacheDirty = 1;
+    sys->dcReset = 0;
     intr = DIntr();
     WRITE_DMA(D_ENABLEW, readEEReg(&D_ENABLER) | DMA_SUSPEND);
     WRITE_DMA(D3_CHCR, 0);
@@ -84,16 +85,17 @@ void _Error1(MpegSys *sys, char *format, int value)
     _Error(sys, message);
 }
 
-/* Deliver errors to the callback or console. Check the context before
-   reading its owner here. The original performs that read first. */
+/* Deliver errors to the callback or console. The original requires a valid
+   context since it reads the owner before testing the context itself. */
 void _Error(MpegSys *sys, char *message)
 {
     sceMpegCbDataError error;
-    sceMpeg *mp = sys ? sys->mp : 0;
-    if (mp && sys->callbacks[sceMpegCbError].func) {
-        error.type = sceMpegCbError;
+    sceMpeg *mp = sys->mp;
+
+    if (mp && sys && sys->callbacks[sceMpegCbError].func) {
         error.errMessage = message;
-        _dispatchMpegCallback(mp, &error);
+        error.type = sceMpegCbError;
+        _dispatchMpegCallback(mp, (sceMpegCbData *)&error);
     } else {
         _ErrMessage(message);
     }
@@ -215,7 +217,8 @@ void _initSeq(sceMpeg *mp)
 static void _initRefImages(RefImage *frame0, RefImage *frame1, RefImage *frame2,
                            RefImage *top0, RefImage *top1, RefImage *top2,
                            RefImage *bottom0, RefImage *bottom1, RefImage *bottom2,
-                           u_char *buf0, u_char *buf1, u_char *buf2, int width, int height)
+                           sceIpuRAW8 *buf0, sceIpuRAW8 *buf1, sceIpuRAW8 *buf2,
+                           int width, int height)
 {
     int blocks = width * height / (2 * MB_PIXELS);
     frame0->data = UNCACHED(buf0);
@@ -224,7 +227,7 @@ static void _initRefImages(RefImage *frame0, RefImage *frame1, RefImage *frame2,
     top0->data = UNCACHED(buf0);
     top1->data = UNCACHED(buf1);
     top2->data = UNCACHED(buf2);
-    bottom0->data = UNCACHED(buf0 + blocks * MB_BYTES);
-    bottom1->data = UNCACHED(buf1 + blocks * MB_BYTES);
-    bottom2->data = UNCACHED(buf2 + blocks * MB_BYTES);
+    bottom0->data = UNCACHED(buf0 + blocks);
+    bottom1->data = UNCACHED(buf1 + blocks);
+    bottom2->data = UNCACHED(buf2 + blocks);
 }

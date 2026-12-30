@@ -48,8 +48,8 @@ void sceIpuRestartDMA(sceIpuDmaEnv *env)
 {
     u_int offset = env->ipubp & IPU_BIT_OFFSET;
     u_int buffered = IPU_FP(env->ipubp) + IPU_IFC(env->ipubp);
-    u_int count = env->d4qwc + buffered;
     u_int address = env->d4madr - buffered * sizeof(u_long128);
+    u_int count = env->d4qwc + buffered;
 
     if (env->d3madr && env->d3qwc) {
         WRITE32(D3_MADR, env->d3madr);

@@ -29,7 +29,7 @@
 #define IPU_CTRL (*(u_int *)0x10002010)
 #define IPU_RESET 0x40000000
 
-/* MMIO writes are ordered. In particular, CHCR must follow the addresses
+/* Order MMIO writes with EE assembly. CHCR must follow the addresses
    and transfer count even when no interrupt needs to be restored. */
 #define WRITE_DMA(reg, value) \
     __asm__("sw %z1,0(%2)" : "=m"(reg) : "rJ"(value), "r"(&(reg)) : "memory")

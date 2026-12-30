@@ -74,7 +74,7 @@ ungetc (c, fp)
       if (fp->_r >= fp->_ub._size)
 	{
 #define UNGETC_OVERFLOW "\nungetc error: *static buffer overflow* - char not added to buffer\n"
-	  write (1, UNGETC_OVERFLOW, sizeof (UNGETC_OVERFLOW));
+	  write (STDOUT_FILENO, UNGETC_OVERFLOW, sizeof (UNGETC_OVERFLOW));
 	  return EOF;
 	}
       *--fp->_p = c;

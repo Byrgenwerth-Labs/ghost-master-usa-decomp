@@ -31,7 +31,7 @@
 static int cbTimerHandler(int ca, void *arg, void *addr);
 static void SetNextComp(u_long ulNowTime);
 
-/* Original privileged sequence. Save EIE, wait for DI to take effect,
+/* Original privileged EE assembly. Save EIE, wait for DI to take effect,
    then use ERL and ErrorEPC to return after the uncached timer write. */
 void SetT2(unsigned int *addr, unsigned int t)
 {
@@ -215,9 +215,10 @@ static void SetNextComp(u_long ulNowTime)
     ulDeadline = ALARM_TIME(pCounter);
     for (pCounter = pCounter->pNext; pCounter; pCounter = pCounter->pNext) {
         ulNextDeadline = ALARM_TIME(pCounter);
-        if (ulNextDeadline >= ulDeadline + MIN_COMPARE)
+        if (ulNextDeadline < ulDeadline + MIN_COMPARE)
+            ulDeadline = ulNextDeadline;
+        else
             break;
-        ulDeadline = ulNextDeadline;
     }
     uiPrescale = uiMode & CLKS;
     lDiff = ulDeadline - ulNowTime;
@@ -332,7 +333,7 @@ static int cbTimerHandler(int ca, void *arg, void *addr)
     return 0;
 }
 
-/* EE timer sampling sequence. Read COUNT before MODE and sample again on
+/* EE timer assembly sequence. Read COUNT before MODE and sample again on
    overflow. The original uses t0-t2 and movz to convert the prescale bits. */
 #define SAMPLE_TIMER(time)                                           \
     __asm__(".set push\n\t.set noreorder\n\t"                         \
@@ -444,12 +445,10 @@ int GetTimerUsedUnusedCounters(int *pnUsed, int *pnUnused)
 int iStartTimerCounter(int id)
 {
     u_long ulNowTime;
-    TimerState *pTimer;
     COUNTER *pCounter = COUNTER_PTR(id);
     if (INVALID_ID(id, pCounter))
         return TIMER_BAD_ID;
-    pTimer = &g_Timer;
-    if (pTimer->cbcounterid == id)
+    if (g_Timer.cbcounterid == id)
         return TIMER_BUSY;
     if (pCounter->uiMode & COUNTER_RUNNING)
         return 1;
@@ -477,12 +476,10 @@ int StartTimerCounter(int id)
 int iStopTimerCounter(int id)
 {
     u_long ulNowTime;
-    TimerState *pTimer;
     COUNTER *pCounter = COUNTER_PTR(id);
     if (INVALID_ID(id, pCounter))
         return TIMER_BAD_ID;
-    pTimer = &g_Timer;
-    if (pTimer->cbcounterid == id)
+    if (g_Timer.cbcounterid == id)
         return TIMER_BUSY;
     if (!(pCounter->uiMode & COUNTER_RUNNING))
         return 0;
@@ -511,11 +508,10 @@ u_long SetTimerCount(int id, u_long ulNewCount)
 {
     int intr;
     u_long ulOldCount;
-    TimerState *pTimer;
     COUNTER *pCounter = COUNTER_PTR(id);
 
     intr = DIntr();
-    if (INVALID_ID(id, pCounter) || (pTimer = &g_Timer)->cbcounterid == id) {
+    if (INVALID_ID(id, pCounter) || g_Timer.cbcounterid == id) {
         if (intr)
             EIntr();
         return -1;
@@ -584,12 +580,10 @@ u_long GetTimerCount(int id)
 /* Replace the alarm and save the caller's gp in assembly for interrupt dispatch. */
 int iSetTimerHandler(int id, u_long ulSchedule, TimerCallback cbHandler, void *arg)
 {
-    TimerState *pTimer;
     COUNTER *pCounter = COUNTER_PTR(id);
     if (INVALID_ID(id, pCounter))
         return TIMER_BAD_ID;
-    pTimer = &g_Timer;
-    if (pTimer->cbcounterid == id)
+    if (g_Timer.cbcounterid == id)
         return TIMER_BUSY;
     if (pCounter->uiMode & COUNTER_ALARM)
         UnlinkAlarm(pCounter);
