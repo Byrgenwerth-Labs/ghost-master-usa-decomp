@@ -542,18 +542,7 @@
   },
   {
     "files": [
-      "named/shared/sony/06/libc/vfprintf.c"
-    ],
-    "cpp": "ee-gcc2.9-991111/bin/ee-gcc",
-    "cc1": "ee-gcc2.9-990721/lib/gcc-lib/ee/2.9-ee-990721/cc1",
-    "as": "ee-gcc2.9-991111-01-dtls13010/ee/bin/as",
-    "cflags": "-O2 -G0",
-    "include": [
-      "named/shared/sony/06/include"
-    ]
-  },
-  {
-    "files": [
+      "named/shared/sony/06/libc/memchr.c",
       "named/shared/sony/06/libgraph/graphdev.c",
       "named/shared/sony/06/libgraph/zbuf/graphdev.c",
       "named/shared/sony/06/libkernl/iopnotify.c",
@@ -564,6 +553,18 @@
     "cpp": "ee-gcc2.9-991111/bin/ee-gcc",
     "cc1": "ee-gcc2.9-991111/lib/gcc-lib/ee/2.9-ee-991111/cc1",
     "as": "ee-gcc2.9-991111/ee/bin/as",
+    "cflags": "-O2 -G0",
+    "include": [
+      "named/shared/sony/06/include"
+    ]
+  },
+  {
+    "files": [
+      "named/shared/sony/06/libc/vfprintf.c"
+    ],
+    "cpp": "ee-gcc2.9-991111/bin/ee-gcc",
+    "cc1": "ee-gcc2.9-990721/lib/gcc-lib/ee/2.9-ee-990721/cc1",
+    "as": "ee-gcc2.9-991111-01-dtls13010/ee/bin/as",
     "cflags": "-O2 -G0",
     "include": [
       "named/shared/sony/06/include"

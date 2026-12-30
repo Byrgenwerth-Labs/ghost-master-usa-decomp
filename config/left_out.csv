@@ -156,7 +156,6 @@ address,size,name,file,what
 0x0025E600,1108,sn_fmod,,"Sony, C library, GCC"
 0x0025EA58,1556,sn_log,,"Sony, C library, GCC"
 0x0025F070,424,sn_log10,,"Sony, C library, GCC"
-0x00261810,240,memchr,,"Sony, C library, GCC"
 0x00264FF0,36,QueueInit,,"Sony, C library, GCC"
 0x00265018,60,QueuePeekWriteDone,,"Sony, C library, GCC"
 0x00265058,60,QueuePeekReadDone,,"Sony, C library, GCC"

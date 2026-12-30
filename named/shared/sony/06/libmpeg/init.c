@@ -4,7 +4,9 @@
 
 enum { CHROMA_420 = 1, MAIN_MAIN = 0x48, SIMPLE_MAIN = 0x58, MAIN_HIGH = 0x44 };
 
-/* Load the 64-byte default quantisation matrix through the IPU input DMA. */
+enum { QM_QWC = 4 };
+
+/* Load the 64-byte default matrix via the EE IPU and DMA register helpers. */
 static void _setDefaultQM(MpegDecoder *dec, unsigned int command, const unsigned char *matrix)
 {
     int intr;
@@ -13,12 +15,12 @@ static void _setDefaultQM(MpegDecoder *dec, unsigned int command, const unsigned
     cb.type = sceMpegCbStopDMA;
     _dispatchMpegCallback(dec->mp, &cb);
     _waitIpuIdle(dec);
-    IPU_CMD = IPU_BCLR;
+    WRITE_EE_REG(IPU_CMD, IPU_BCLR);
     _waitIpuIdle(dec);
     intr = DIntr();
-    D4_MADR = DMA_ADDR(matrix);
-    D4_QWC = 4;
-    D4_CHCR = DMA_TO_IPU;
+    WRITE_EE_REG(D4_MADR, DMA_ADDR(matrix));
+    WRITE_EE_REG(D4_QWC, QM_QWC);
+    WRITE_EE_REG(D4_CHCR, DMA_TO_IPU);
     if (intr)
         EIntr();
     _sendIpuCommand(dec, command);

@@ -28,7 +28,7 @@ enum { MC_UNBOUND = -100, MC_OLD_SERVER = -120, MC_OLD_MANAGER = -121,
 enum { MC_PATH = 1024, MC_INLINE = 16, MC_CREATE_DIR = 64,
        MC_CHANGE_NAME = 16, MC_INFO_MASK = 7 };
 
-/* Internal names ours. The extended reply is shared by reads and card info. */
+/* Internal types and names are ours (guess). Reads and card info share a reply. */
 typedef union {
     struct {
         int headSize, tailSize;

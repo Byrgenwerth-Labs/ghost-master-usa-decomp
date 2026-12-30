@@ -10,6 +10,9 @@ int EIntr(void);
 void FlushCache(int operation);
 int kprintf(const char *format, ...);
 
+/* EE assembly at interrupt exit. Complete pending stores before EI. */
+#define ExitHandler() __asm__("sync\n\tei" : : : "memory")
+
 /* eekernel.h inline access to the EE global pointer (names ours). */
 static inline void *get_gp(void)
 {

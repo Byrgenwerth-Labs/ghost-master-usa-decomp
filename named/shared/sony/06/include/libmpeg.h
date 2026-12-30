@@ -1,5 +1,6 @@
 #ifndef LIBMPEG_H
 #define LIBMPEG_H
+#include "ee.h"
 
 /* Public layouts from the game's include/types.h. */
 typedef struct {
@@ -114,18 +115,34 @@ void _ipuSetMPEG1(int enable);
 unsigned int _nextBit(MpegDecoder *dec, int count);
 void _Error(MpegDecoder *dec, const char *message);
 
-#define IPU_CMD  (*(unsigned int *)0x10002000)
-#define IPU_CTRL (*(int *)0x10002010)
-#define D3_CHCR  (*(int *)0x1000b000)
-#define D3_MADR  (*(unsigned int *)0x1000b010)
-#define D3_QWC   (*(unsigned int *)0x1000b020)
-#define D4_CHCR  (*(int *)0x1000b400)
-#define D4_MADR  (*(unsigned int *)0x1000b410)
-#define D4_QWC   (*(unsigned int *)0x1000b420)
-#define D_STAT   (*(unsigned int *)0x1000e010)
+/* EE memory-mapped IPU and DMA registers. */
+#define IPU_CMD  ((unsigned int *)0x10002000)
+#define IPU_CTRL ((unsigned int *)0x10002010)
+#define D3_CHCR  ((unsigned int *)0x1000b000)
+#define D3_MADR  ((unsigned int *)0x1000b010)
+#define D3_QWC   ((unsigned int *)0x1000b020)
+#define D4_CHCR  ((unsigned int *)0x1000b400)
+#define D4_MADR  ((unsigned int *)0x1000b410)
+#define D4_QWC   ((unsigned int *)0x1000b420)
+#define D_STAT   ((unsigned int *)0x1000e010)
 #define DMA_ADDR(p) ((unsigned int)(p) & 0x0fffffff)
-#define DMA_START 0x100
+#define DMA_START_BIT 8
+#define DMA_START (1U << DMA_START_BIT)
 #define DMA_TO_IPU (DMA_START | 1)
 #define IPU_BCLR 0
+
+/* Sample one EE hardware register on each poll. The inline lw models
+ * the device access and the memory operand prevents cached results. */
+static inline unsigned int readEEReg(const unsigned int *port)
+{
+    unsigned int value;
+    __asm__("lw %0,0(%1)" : "=&r"(value) : "r"(port), "m"(*port) : "memory");
+    return value;
+}
+
+/* Write one EE hardware register. The sw memory clobber keeps the DMA
+ * start after the address and count, including in interrupt handlers. */
+#define WRITE_EE_REG(port, value) \
+    __asm__("sw %z0,0(%1)" : : "rJ"(value), "r"(port) : "memory")
 
 #endif
